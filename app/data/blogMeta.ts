@@ -7,6 +7,11 @@ export type BlogMetaEntry = {
 };
 
 export const blogMeta: BlogMetaEntry[] = [
+  { slug: "origami-benefits", title: "折り紙で育つ力｜4歳からの始め方と、最初につまずきやすいこと", category: "遊びで育つ力" },
+  { slug: "bedtime-routine", title: "寝る前の過ごし方｜3人育児で「全部やる」をやめて穏やかになった話", category: "保護者向け" },
+  { slug: "nakama-hazure-benefits", title: "仲間はずれ・仲間分けで育つ考える力｜「どうしてそう思ったの？」の声かけ", category: "遊びで育つ力" },
+  { slug: "picture-book-reading", title: "絵本の読み聞かせ、無理なく続けるコツ｜言葉や文字への興味につなげる", category: "ひらがな・文字" },
+  { slug: "nazonazo-play", title: "なぞなぞ遊びの始め方｜4〜5歳の出し方とヒントのコツ", category: "遊びで育つ力" },
   { slug: "spatial-skills-preschool", title: "空間認識力とは？幼児期のパズル・図形遊びと算数の関係【研究まとめ】", category: "研究から学ぶ" },
   { slug: "pattern-repeating-math", title: "くりかえしパターンは算数の土台？数字がわからなくても取り組める理由【研究】", category: "研究から学ぶ" },
   { slug: "emotion-words-keiyoushi", title: "気持ちやようすのことば（形容詞）を増やすと？語彙と感情理解の研究と声かけのコツ", category: "研究から学ぶ" },

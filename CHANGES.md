@@ -42,7 +42,7 @@
 2. サイトマップ(sitemap.xml)を再取得
 3. AdSense側で、わくたんが「サイト」に追加されていて、審査のステータスが出ているか確認(広告コードのpub-IDは、よろずやITと同じアカウントのものです)
 
-## 聞き取りを反映した記事(51本)+構造を整えた記事(10本)
+## 聞き取りを反映した記事(51本)+構造を整えた記事(14本)
 第7回: 4year-number / 4year-study-time / 5year-number-weak / concentration-4year / morning-routine / age-gap-siblings
 第8回: drill-hurdle-down / busy-parent-5min / study-habit / when-start-numbers / number-play
 第9回: 5min-study / maze-benefits / find-differences-benefits / akachan-gaeri / self-time-childcare
@@ -56,6 +56,7 @@
 (narai-shindan-guide は、「わくたん習い事診断」へのボタンはそのまま残し、その下に「つづけてやってみよう」を足しています。6year-prep-timeline と how-6year-learn は、まだ6歳のお子さんがいないため、「これから考えていること」として書いています)
 
 質問なしで構造だけ整えた記事(既存の内容を整理して、「先に結論」と「つづけてやってみよう」を追加):
+print-builder-guide / question-bank-by-age / print-learning / why-drill(サイトの使い方・分析・解説の記事。print-builder-guide は、「印刷ビルダーを開く」ボタンはそのまま残し、その下に「つづけてやってみよう」を足しています)
 how-4year-learn / 4year-drill-refusal / 4year-hiragana / hiragana-worry-5year / school-preparation / how-read-clock
 研究系4本(spatial-skills-preschool / pattern-repeating-math / emotion-words-keiyoushi / tracing-vs-handwriting)は、すでに「先に結論」の見出しがあるので、結論ボックスは足さず、最後の導線(ドリル・関連記事)だけを「つづけてやってみよう」に差し替えました
 
@@ -65,7 +66,7 @@ how-4year-learn / 4year-drill-refusal / 4year-hiragana / hiragana-worry-5year / 
 - 「わが家での工夫」を、回答の内容で書き直し(従来の記述も残しています)
 - 末尾のドリルへのボタンを、「つづけてやってみよう」(ドリル3つ+関連記事3〜4本)に差し替え
 - 楽天の商品は、記事の内容に合う検索語と見出しに変更(例: 数字カード、タイマー、おはじき、お支度ボード、クレヨン)。商品は、楽天APIの結果が出たときだけ表示されます
-- 最終更新日は、まとめて同じ日にならないよう、2026-10-01〜11-11 の間にばらして付けました(61本とも、できるだけ別々の日付。公開日より前にはなりません)
+- 最終更新日は、まとめて同じ日にならないよう、2026-10-01〜11-11 の間にばらして付けました(65本とも、できるだけ別々の日付。公開日より前にはなりません)
 - 全65本の本文末の「公開日／最終更新日」の固定テキストを、記事ごとの dateModified と同じ値に揃えました(以前は、実際の日付とずれていました)
 
 ## 呼び方の修正
@@ -74,6 +75,16 @@ how-4year-learn / 4year-drill-refusal / 4year-hiragana / hiragana-worry-5year / 
 - 使われていなかった import を1か所整理しました(print-builder-guide)
 - プライバシーポリシーの最終改定日と、sitemap.xml の更新日を、2026年11月11日(作成日)にしました
 
+## 新しい記事(5本)
+聞き取り(質問リスト51〜55)をもとに、新しく書き起こした記事です。どれも「先に結論」・目次・よくある質問・「つづけてやってみよう」つきです。
+- /blog/nazonazo-play … なぞなぞ遊びの始め方。4〜5歳の出し方とヒントのコツ
+- /blog/picture-book-reading … 絵本の読み聞かせ、無理なく続けるコツ
+- /blog/nakama-hazure-benefits … 仲間はずれ・仲間分けで育つ考える力
+- /blog/bedtime-routine … 寝る前の過ごし方。3人育児で「全部やる」をやめた話
+- /blog/origami-benefits … 折り紙で育つ力。4歳からの始め方
+登録した場所: app/data/blogMeta.ts(記事一覧・関連記事・サイト内検索)/ app/sitemap.ts(sitemap.xml)。RSSフィードは、blogMeta から自動で載ります。公開日は 2026-11-04〜11-12 に、別々の日付で付けています。
+記事は、全部で70本になりました。
+
 ## 今回は手を付けていないもの
-- 残りの記事(4本): print-builder-guide / question-bank-by-age / print-learning / why-drill(サイトの使い方・分析・解説の記事。聞き取りなしで構造だけ整えられます)の「先に結論」と「よくある質問」。聞き取りをしながら、同じ形で足していけます
+- 既存の記事65本すべてに、「執筆・最終更新」と「つづけてやってみよう」が入りました
 - 記事数(いま65本)

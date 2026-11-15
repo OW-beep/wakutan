@@ -1,8 +1,9 @@
-import Link from "next/link";
 import RelatedArticles from "@/app/components/RelatedArticles";
 import ArticleSchema from "@/app/components/ArticleSchema";
 import ArticleByline from "@/app/components/ArticleByline";
 import ArticleToc from "@/app/components/ArticleToc";
+import ArticleNextSteps from "@/app/components/ArticleNextSteps";
+import ArticleSummary from "@/app/components/ArticleSummary";
 import FavoriteButton from "@/app/components/FavoriteButton";
 import AdUnit from "@/app/components/AdUnit";
 import { IN_ARTICLE_AD_SLOT } from "@/app/data/adSlots";
@@ -28,7 +29,7 @@ export default async function Page() {
         description="幼児向けプリント学習には、どんなメリットがある？集中力・思考力・学習習慣を育てる理由と、家庭学習を無理なく続けるコツを紹介します。"
         slug="print-learning"
         datePublished="2026-04-05"
-        dateModified="2026-09-25"
+        dateModified="2026-10-17"
       />
 
 
@@ -51,7 +52,13 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-09-25" />
+    <ArticleByline dateModified="2026-10-17" />
+
+    <ArticleSummary
+      worry="幼児の学びに、プリント学習は向いているのか知りたいです。"
+      answer="幼児期のプリント学習には、手を動かして考える・間違いが紙に残って振り返れる・短時間で集中の練習になる、というよさがあります。大量に印刷せず、その日に使う分だけ、無理なく続けるのがおすすめです。"
+      steps={["鉛筆を持って、自分で考えて答えを書く経験を大切にする", "「今日は3問だけ」など、小さく始める", "間違えたら、答えを教える前に「どう考えたの？」と聞く", "印刷は、その日に使う分（または数日分）だけにする"]}
+    />
 
     <ArticleToc
       items={[{"id": "section-1", "text": "手を動かして学べる"}, {"id": "section-2", "text": "集中力が身につく"}, {"id": "section-3", "text": "間違いから学べる"}, {"id": "section-4", "text": "小学校入学準備になる"}, {"id": "section-5", "text": "わくたんがおすすめする学習方法"}]}
@@ -220,28 +227,14 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年4月5日　/　最終更新日：2026年9月25日
+          公開日：2026年4月5日　/　最終更新日：2026年10月17日
         </div>
 
         {/* CTA */}
-        <div className="mt-10 bg-yellow-50 border rounded-2xl p-6">
-
-          <h3 className="font-bold text-xl mb-3">
-            🌟 実践してみよう
-          </h3>
-
-          <p className="mb-3">
-            印刷してすぐ使えるドリルを、今日はどれか1枚だけ試してみてください。
-          </p>
-
-          <Link
-            href="/5"
-            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 transition wt-btn-pop"
-          >
-            5さいドリルを見る
-          </Link>
-
-        </div>
+                <ArticleNextSteps
+          drills={[{"href": "/5", "label": "5歳向けドリルを見る", "desc": "印刷してすぐ使えるドリルを、今日は1枚だけ。"}, {"href": "/4", "label": "4歳向けドリルを見る", "desc": "ジャンル別に、1回のプリントで終わる分量の問題を毎日更新しています。"}, {"href": "/print", "label": "印刷して使う", "desc": "苦手なジャンルだけを集めた、オリジナルプリントも作れます。"}]}
+          articles={[{"slug": "print-builder-guide", "desc": "苦手なジャンルだけを復習できる、オリジナルプリントの作り方。"}, {"slug": "drill-vs-print", "desc": "市販ドリルと無料プリントの、使い分け。"}, {"slug": "tablet-vs-paper", "desc": "タブレットと紙のドリルの、使い分け。"}, {"slug": "why-drill", "desc": "なぜドリル学習が効果的？幼児期に育つ力と、遊びとの両立。"}]}
+        />
 
         <RakutenProducts items={products} />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />

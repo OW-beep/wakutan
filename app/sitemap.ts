@@ -7,7 +7,7 @@ import path from "node:path";
  * ブログ記事は、記事自身の dateModified を使う。それ以外のページは、内容を大きく
  * 変えたときに、下の日付を手で更新する。
  */
-const SITE_UPDATED = "2026-11-11";
+const SITE_UPDATED = "2026-11-12";
 
 function lastModFor(page: string): Date {
   if (page.startsWith("/blog/")) {
@@ -122,6 +122,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
 
     "/blog/print-builder-guide",
+    "/blog/nazonazo-play",
+    "/blog/picture-book-reading",
+    "/blog/nakama-hazure-benefits",
+    "/blog/bedtime-routine",
+    "/blog/origami-benefits",
     "/blog/kodomo-hikaku-tebanasu",
     "/blog/nencho-katei-gakushu",
     "/blog/akachan-gaeri",

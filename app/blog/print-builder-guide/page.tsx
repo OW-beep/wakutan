@@ -2,6 +2,8 @@ import Link from "next/link";
 import RelatedArticles from "@/app/components/RelatedArticles";
 import ArticleSchema from "@/app/components/ArticleSchema";
 import ArticleByline from "@/app/components/ArticleByline";
+import ArticleSummary from "@/app/components/ArticleSummary";
+import ArticleNextSteps from "@/app/components/ArticleNextSteps";
 import AdUnit from "@/app/components/AdUnit";
 import { IN_ARTICLE_AD_SLOT } from "@/app/data/adSlots";
 import FavoriteButton from "@/app/components/FavoriteButton";
@@ -23,7 +25,7 @@ export default function Page() {
         description="わくたんの「印刷ビルダー」を使うと、年齢とジャンルを選ぶだけで、苦手なところだけを集めたオリジナルのプリントを作れます。使い方をわかりやすく紹介します。"
         slug="print-builder-guide"
         datePublished="2026-09-29"
-        dateModified="2026-09-29"
+        dateModified="2026-10-19"
       />
 
       <article className="max-w-4xl mx-auto">
@@ -42,7 +44,13 @@ export default function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-09-29" />
+    <ArticleByline dateModified="2026-10-19" />
+
+    <ArticleSummary
+      worry="苦手なジャンルだけを練習させたいけれど、毎日10問全部をやらせるのは大変です。"
+      answer="わくたんの「印刷ビルダー」なら、年齢とジャンルを選ぶだけで、「なかまはずれを5問」「くらべっこを3問」のように、苦手なところだけを集めたオリジナルのプリントが、会員登録なしですぐに作れます。"
+      steps={["年齢（4歳・5歳・6歳）を選ぶ", "練習したいジャンルを選ぶ（複数選択OK）", "ジャンルごとの問題数（3問・5問・10問）を選ぶ", "印刷して、その日に取り組む"]}
+    />
 
 
         <p className="text-lg leading-8 mb-6">
@@ -141,7 +149,7 @@ export default function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年9月29日　/　最終更新日：2026年9月29日
+          公開日：2026年9月29日　/　最終更新日：2026年10月19日
         </div>
 
         <div className="mt-10 bg-yellow-50 border rounded-2xl p-6 text-center">
@@ -162,6 +170,11 @@ export default function Page() {
           </Link>
 
         </div>
+
+                <ArticleNextSteps
+          drills={[{"href": "/print", "label": "印刷ビルダーを開く", "desc": "年齢とジャンルを選んで、1枚のオリジナルプリントを作れます。"}, {"href": "/4", "label": "4歳向けドリルを見る", "desc": "今日の10問を、そのまま表示・印刷できます。"}, {"href": "/5", "label": "5歳向けドリルを見る", "desc": "今日の10問を、そのまま表示・印刷できます。"}]}
+          articles={[{"slug": "print-learning", "desc": "プリント学習のメリットと、家庭学習を続けるコツ。"}, {"slug": "drill-vs-print", "desc": "市販ドリルと無料プリントの、使い分け。"}, {"slug": "tablet-vs-paper", "desc": "タブレットと紙のドリルの、使い分け。"}]}
+        />
 
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
         <FavoriteButton href="/blog/print-builder-guide" title="苦手なジャンルだけを復習できる、オリジナルプリントの作り方" />

@@ -3,6 +3,8 @@ import RelatedArticles from "@/app/components/RelatedArticles";
 import ArticleSchema from "@/app/components/ArticleSchema";
 import ArticleByline from "@/app/components/ArticleByline";
 import ArticleToc from "@/app/components/ArticleToc";
+import ArticleNextSteps from "@/app/components/ArticleNextSteps";
+import ArticleSummary from "@/app/components/ArticleSummary";
 import FavoriteButton from "@/app/components/FavoriteButton";
 import AdUnit from "@/app/components/AdUnit";
 import { IN_ARTICLE_AD_SLOT } from "@/app/data/adSlots";
@@ -28,7 +30,7 @@ export default async function Page() {
         description="ドリル学習とは何か、幼児期のドリルが考える力・集中力・学習習慣につながる理由を解説。遊びとの両立や、間違いを学びに変える考え方も紹介します。"
         slug="why-drill"
         datePublished="2026-03-28"
-        dateModified="2026-10-17"
+        dateModified="2026-11-11"
       />
 
 
@@ -50,7 +52,13 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-10-17" />
+    <ArticleByline dateModified="2026-11-11" />
+
+    <ArticleSummary
+      worry="幼児にドリルは必要なのか、遊びだけではだめなのか迷っています。"
+      answer="大切なのは「たくさん勉強すること」ではなく、「考える経験を増やすこと」です。ドリルはそのきっかけになり、遊びの要素がある問題なら、遊びと両立できます。毎日5分でも「今日はできた」と思える形が、続けやすくておすすめです。"
+      steps={["「量」より「考える経験」を大切にする", "短い時間（1日3問〜10問程度）で、毎日少しずつ", "間違えたら、「なぜそう思ったの？」と、考えた過程を聞く", "仲間分けや規則探しなど、遊びに近い問題から始める"]}
+    />
 
     <ArticleToc
       items={[{"id": "section-1", "text": "「わくたん」を作った本当のきっかけ"}, {"id": "section-2", "text": "ドリルは考える練習になる"}, {"id": "section-3", "text": "集中する力が身につく"}, {"id": "section-4", "text": "間違いが学びになる"}, {"id": "section-5", "text": "小学校の学習にもつながる"}, {"id": "section-6", "text": "遊びとドリルは両立できる"}, {"id": "section-7", "text": "日々の運営から見えてきたこと"}, {"id": "section-8", "text": "問題を作る中で一番苦労していること"}, {"id": "section-9", "text": "わくたんのドリルが目指すもの"}, {"id": "section-10", "text": "紙のドリルを選んだ理由"}, {"id": "section-11", "text": "保護者からよく届く質問"}]}
@@ -356,30 +364,16 @@ export default async function Page() {
         </div>
 
         <div className="bg-gray-50 rounded-2xl p-6 mt-8 text-sm text-gray-500">
-          <p>公開日：2026年3月28日　/　最終更新日：2026年10月17日</p>
+          <p>公開日：2026年3月28日　/　最終更新日：2026年11月11日</p>
           <p className="mt-1">
             本記事は、わくたん運営者が「なぜドリル形式にしているか」を実際の運営経験をもとにまとめています。
           </p>
         </div>
 
-        <div className="mt-10 bg-yellow-50 border rounded-2xl p-6">
-
-          <h3 className="font-bold text-xl mb-3">
-            🎪 遊びながら試そう
-          </h3>
-
-          <p className="mb-3">
-            まずは今日の3問から、わくたんで試してみませんか？
-          </p>
-
-          <Link
-            href="/5"
-            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 transition wt-btn-pop"
-          >
-            5さいドリルを見る
-          </Link>
-
-        </div>
+                <ArticleNextSteps
+          drills={[{"href": "/5", "label": "5歳向けドリルを見る", "desc": "「毎日少しだけ考える」ための、今日のドリル。"}, {"href": "/4", "label": "4歳向けドリルを見る", "desc": "ジャンル別に、1回のプリントで終わる分量の問題を毎日更新しています。"}, {"href": "/print", "label": "印刷して使う", "desc": "紙のドリルを、印刷してすぐ使えます。"}]}
+          articles={[{"slug": "drill-vs-print", "desc": "市販ドリルと無料プリントの、使い分け。"}, {"slug": "print-learning", "desc": "プリント学習のメリットと、使い方。"}, {"slug": "question-bank-by-age", "desc": "4歳→6歳で問題はどう変わる？わくたん12,843問を分析。"}, {"slug": "chiiku-otoshiana", "desc": "知育を頑張りすぎて疲れたときの、3つの落とし穴。"}]}
+        />
 
         <RakutenProducts items={products} />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />

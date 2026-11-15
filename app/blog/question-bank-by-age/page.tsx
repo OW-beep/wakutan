@@ -3,6 +3,8 @@ import RelatedArticles from "@/app/components/RelatedArticles";
 import ArticleSchema from "@/app/components/ArticleSchema";
 import ArticleByline from "@/app/components/ArticleByline";
 import ArticleToc from "@/app/components/ArticleToc";
+import ArticleNextSteps from "@/app/components/ArticleNextSteps";
+import ArticleSummary from "@/app/components/ArticleSummary";
 import FavoriteButton from "@/app/components/FavoriteButton";
 import AdUnit from "@/app/components/AdUnit";
 import { IN_ARTICLE_AD_SLOT } from "@/app/data/adSlots";
@@ -28,7 +30,7 @@ export default async function Page() {
         description="わくたんが実際に生成している問題データ（4〜6歳・全12,843問）を分析。学年が上がるとどのジャンルが増え、どの力が重視されるようになるのかを、運営者自身のデータで解説します。"
         slug="question-bank-by-age"
         datePublished="2026-08-13"
-        dateModified="2026-08-13"
+        dateModified="2026-10-04"
       />
 
       <div className="max-w-3xl mx-auto">
@@ -47,7 +49,13 @@ export default async function Page() {
             </p>
           </div>
 
-    <ArticleByline dateModified="2026-08-13" />
+    <ArticleByline dateModified="2026-10-04" />
+
+    <ArticleSummary
+      worry="学年が上がると、わくたんの問題はどう変わるのか知りたいです。"
+      answer="4〜6歳の全ジャンル合計は12,843問（2026年8月時点）です。5歳までは「数える・くらべる」といった基礎的な感覚の問題が中心で、6歳になると、とけい・さんすう・ろんりが大きく増え、問題の質も変わります。"
+      steps={["「とけい」は6歳から登場します（860問）。入学前に時計に慣れたいときに", "さんすう・ろんりは、6歳で問題の質が変わります。ジャンル名だけで難易度を判断せず、一度取り組ませてみる", "なかまわけ・なかまはずれなどは、年齢が上がっても「土台」として繰り返し取り組む"]}
+    />
 
     <ArticleToc
       items={[{"id": "section-1", "text": "学年が上がるほど問題数が増える理由"}, {"id": "section-2", "text": "ジャンル別・年齢別の問題数"}, {"id": "section-3", "text": "とけいは、なぜ6歳から？"}, {"id": "section-4", "text": "さんすう・ろんりは6歳で急拡大する"}, {"id": "section-5", "text": "ほぼ横ばいのジャンルは「土台」"}, {"id": "section-6", "text": "一番新しいジャンル「すいり」"}, {"id": "section-7", "text": "よく聞かれること"}]}
@@ -185,11 +193,16 @@ export default async function Page() {
           </div>
 
           <div className="bg-gray-50 rounded-2xl p-6 text-sm text-gray-500">
-            公開日：2026年8月13日　/　最終更新日：2026年8月13日<br />
+            公開日：2026年8月13日　/　最終更新日：2026年10月4日<br />
             本記事は、わくたんが実際に保持している問題データを運営者自身が集計したものです。集計方法や数値は今後の更新で変動する可能性があります。
           </div>
 
-          <RakutenProducts items={products} />
+                  <ArticleNextSteps
+          drills={[{"href": "/6/tokei", "label": "6歳向けとけいの問題を見る", "desc": "6歳から登場するジャンル。なんじ・なんじはん・分の読み方。"}, {"href": "/6/sansu", "label": "6歳向け算数ドリル", "desc": "6歳で問題数が大きく増える、さんすう。"}, {"href": "/4", "label": "4歳向けドリルを見る", "desc": "ジャンル別に、1回のプリントで終わる分量の問題を毎日更新しています。"}]}
+          articles={[{"slug": "skills-by-age", "desc": "4歳・5歳・6歳の発達段階別「今」伸ばしたい力。"}, {"slug": "how-6year-learn", "desc": "6歳の学び方。自分で考える学びへ。"}, {"slug": "6year-prep-timeline", "desc": "入学準備、いつ何をすればいい？月ごとの目安。"}, {"slug": "how-read-clock", "desc": "時計の読み方は、いつから？"}]}
+        />
+
+        <RakutenProducts items={products} />
           <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
           <FavoriteButton href="/blog/question-bank-by-age" title="4歳→6歳で問題はどう変わる？わくたん12,843問を分析してみた" />
           <RelatedArticles currentSlug="question-bank-by-age" />
