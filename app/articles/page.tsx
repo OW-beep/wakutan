@@ -45,6 +45,12 @@ const naraiArticles = [
     title: "習い事は何を基準に選ぶ？",
     desc: "4〜6歳の習い事選びで大切にしたい考え方",
   },
+  {
+    href: "/blog/child-hates-lesson",
+    emoji: "🎒",
+    title: "習い事を嫌がるときはやめていい？",
+    desc: "原因の見分け方と、試行期間・やめる目安の決め方",
+  },
 ];
 
 const ageArticles = [

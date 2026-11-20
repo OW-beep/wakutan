@@ -84,6 +84,11 @@ export default function NaraiShindanPage() {
         <Link href="/blog/narai-shindan-guide" className="text-orange-700 font-semibold hover:underline">
           📖 習い事選びで大切にしたい考え方の記事を読む →
         </Link>
+        <p className="mt-3">
+          <Link href="/blog/child-hates-lesson" className="text-orange-700 font-semibold hover:underline">
+            🎒 始めたあとに嫌がるときの、原因の見分け方を読む →
+          </Link>
+        </p>
       </section>
     </main>
   );

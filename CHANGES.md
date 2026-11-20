@@ -88,3 +88,17 @@ how-4year-learn / 4year-drill-refusal / 4year-hiragana / hiragana-worry-5year / 
 ## 今回は手を付けていないもの
 - 既存の記事65本すべてに、「執筆・最終更新」と「つづけてやってみよう」が入りました
 - 記事数(いま65本)
+
+## 新記事: 習い事を嫌がるとき(2026-11-20)
+
+| 追加・変更 | ファイル |
+|---|---|
+| 新記事 /blog/child-hates-lesson(嫌がる原因を5つに分ける・場面で絞る表・原因別の対応・試行期間とやめる目安) | app/blog/child-hates-lesson/page.tsx |
+| 記事一覧・関連記事・サイトマップに登録(カテゴリは「習い事選び」。sitemap の SITE_UPDATED を 2026-11-20 に) | app/data/blogMeta.ts / app/articles/page.tsx / app/sitemap.ts |
+| 習い事診断のページと結果画面に、新記事へのリンクを追加。結果の「将来へのつながり」に「将来どう活かすかは、お子さんが自分で見つけるもの」の一文、「結果は参考。『また行きたい』を優先」の注意書きを追加 | app/narai-shindan/page.tsx / app/narai-shindan/ShindanWizard.tsx |
+| 既存2記事の「つづけてやってみよう」に、新記事へのリンクを追加(リンクの追加だけなので、日付は変えていません) | app/blog/narai-shindan-guide/page.tsx / app/blog/child-hates-study/page.tsx |
+
+- 公開日・最終更新日は 2026-11-20(他の記事と重ならない日付ですが、ほかの記事を足すときは、また別の日にばらしてください)
+- 体験談(「わが家では…」)は入れていません。聞き取りの回答が入ったら、「④親の関わり」「⑤興味がない」の枝に足してください
+- 研究の引用は入れていません。「〜しやすい」など、断定しない書き方にしています
+- `tsc --noEmit`、変更ファイルの eslint はエラーなし。`next build` で /blog/child-hates-lesson を含む171ページが生成されることを確認(Google Fontsに接続できないため、フォントだけ外した検証用コピーで実行。パッチのコードはフォントを変更していません)

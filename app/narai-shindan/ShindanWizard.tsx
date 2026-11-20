@@ -557,6 +557,15 @@ function ResultView({
           </div>
           <p className="text-xs text-gray-400 mt-3">
             ※これは将来の成果を保証するものではなく、経験が活かせる可能性のある場面の一例です。
+            将来どう活かすかは、お子さんが自分で見つけていくものなので、先回りして決めなくて大丈夫です。
+          </p>
+          <p className="text-sm text-gray-700 leading-7 mt-4 bg-yellow-50 rounded-xl p-4">
+            診断の結果は参考です。親の期待より、お子さんが「また行きたい」と思えるかを優先して、まずは体験から試してみてください。
+            始めたあとに嫌がるようになったときは、
+            <Link href="/blog/child-hates-lesson" className="text-orange-700 font-semibold underline underline-offset-4 hover:text-orange-800">
+              原因の見分け方と、やめる目安の記事
+            </Link>
+            が参考になります。
           </p>
         </div>
       )}

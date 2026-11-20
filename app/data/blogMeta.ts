@@ -7,6 +7,7 @@ export type BlogMetaEntry = {
 };
 
 export const blogMeta: BlogMetaEntry[] = [
+  { slug: "child-hates-lesson", title: "習い事を嫌がるときはやめていい？原因の見分け方と試行期間の決め方【4〜6歳】", category: "習い事選び" },
   { slug: "origami-benefits", title: "折り紙で育つ力｜4歳からの始め方と、最初につまずきやすいこと", category: "遊びで育つ力" },
   { slug: "bedtime-routine", title: "寝る前の過ごし方｜3人育児で「全部やる」をやめて穏やかになった話", category: "保護者向け" },
   { slug: "nakama-hazure-benefits", title: "仲間はずれ・仲間分けで育つ考える力｜「どうしてそう思ったの？」の声かけ", category: "遊びで育つ力" },

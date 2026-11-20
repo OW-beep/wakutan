@@ -252,7 +252,7 @@ export default async function Page() {
 
                 <ArticleNextSteps
           drills={[{"href": "/4", "label": "4歳向けドリルを見る", "desc": "遊びに近いジャンルから、1問だけ選んでみてください。"}, {"href": "/4/nakamawake", "label": "4歳向け仲間分け", "desc": "見て考えて答える問題。"}, {"href": "/print", "label": "印刷して使う", "desc": "1問だけ印刷して、机に置いておけます。"}]}
-          articles={[{"slug": "drill-hurdle-down", "desc": "「1問だけでもいい」と考えて、続けやすくした話。"}, {"slug": "concentration-4year", "desc": "集中が続かないときの、時間帯と問題の選び方。"}, {"slug": "study-habit", "desc": "休んでも、また始められる。習慣づけの考え方。"}, {"slug": "reward-for-study", "desc": "ごほうびに頼りすぎないための、声かけの考え方。"}]}
+          articles={[{"slug": "drill-hurdle-down", "desc": "「1問だけでもいい」と考えて、続けやすくした話。"}, {"slug": "concentration-4year", "desc": "集中が続かないときの、時間帯と問題の選び方。"}, {"slug": "study-habit", "desc": "休んでも、また始められる。習慣づけの考え方。"}, {"slug": "reward-for-study", "desc": "ごほうびに頼りすぎないための、声かけの考え方。"}, {"slug": "child-hates-lesson", "desc": "習い事を嫌がるときの、原因の見分け方とやめる目安。"}]}
         />
 
         <RakutenProducts items={products} title="遊びに近い問題から始められる迷路・ドリル" />
