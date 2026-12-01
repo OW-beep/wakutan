@@ -452,3 +452,37 @@ body {
   100% { transform: scale(1); opacity: 1; }
 }
 .wt-feedback { animation: wt-feedback 0.3s ease-out both; }
+
+/* ==== いきものの動き（カテゴリ別） ==== */
+@keyframes wt-swim {
+  0%, 100% { transform: translateX(-6px) rotate(-2.5deg); }
+  50% { transform: translateX(6px) rotate(2.5deg); }
+}
+@keyframes wt-flutter {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-9px) scale(1.02); }
+  60% { transform: translateY(-2px) scale(1); }
+}
+@keyframes wt-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes wt-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes wt-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(3px) scale(1.06, 0.9); }
+  55% { transform: translateY(-20px) scale(0.96, 1.05); }
+  75% { transform: translateY(0) scale(1.03, 0.97); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.wt-motion-swim { animation: wt-swim 3.4s ease-in-out infinite; }
+.wt-motion-flutter { animation: wt-flutter 1.9s ease-in-out infinite; }
+.wt-motion-sway { animation: wt-sway 3.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.wt-motion-bob { animation: wt-bob 2.8s ease-in-out infinite; }
+.wt-jump { animation: wt-jump 0.55s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .wt-motion-swim, .wt-motion-flutter, .wt-motion-sway, .wt-motion-bob, .wt-jump { animation: none; }
+}

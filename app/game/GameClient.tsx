@@ -38,6 +38,20 @@ import { generateRound, type GameQuestion } from "@/lib/gameQuestions";
 
 type Tab = "home" | "quiz" | "zukan" | "shop";
 
+/** カテゴリ別の「生きている」動き（globals.css の wt-motion-* クラス） */
+function motionClass(category: Creature["category"]): string {
+  switch (category) {
+    case "さかな":
+      return "wt-motion-swim";
+    case "むし":
+      return "wt-motion-flutter";
+    case "しょくぶつ":
+      return "wt-motion-sway";
+    default:
+      return "wt-motion-bob";
+  }
+}
+
 function StatusBar({ label, emoji, value, color }: { label: string; emoji: string; value: number; color: string }) {
   return (
     <div className="flex items-center gap-2">
@@ -165,13 +179,25 @@ export default function GameClient() {
                   className="bg-white rounded-3xl shadow p-3 text-left active:scale-[0.98] transition"
                 >
                   <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#FFF9EC]">
-                    <Image
-                      src={`/game/creatures/${c.id}.jpg`}
-                      alt={owned ? c.name : "まだ あっていない いきもの"}
-                      fill
-                      sizes="200px"
-                      className={owned ? "object-cover" : "object-cover grayscale brightness-[0.35] contrast-75"}
-                    />
+                    {owned ? (
+                      <div className={`absolute inset-0 ${motionClass(c.category)}`}>
+                        <Image
+                          src={`/game/creatures/${c.id}.jpg`}
+                          alt={c.name}
+                          fill
+                          sizes="200px"
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        src={`/game/creatures/${c.id}.jpg`}
+                        alt="まだ あっていない いきもの"
+                        fill
+                        sizes="200px"
+                        className="object-cover grayscale brightness-[0.35] contrast-75"
+                      />
+                    )}
                     {count > 1 && (
                       <span className="absolute top-1.5 right-1.5 bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                         ×{count}
@@ -382,7 +408,9 @@ export default function GameClient() {
             <div className="text-4xl mb-1">🎉</div>
             <div className="text-xl font-extrabold mb-3">うまれたよ！</div>
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#FFF9EC] mb-3">
-              <Image src={`/game/creatures/${hatched.sp.id}.jpg`} alt={hatched.sp.name} fill sizes="400px" className="object-cover" />
+              <div className={`absolute inset-0 ${motionClass(hatched.sp.category)}`}>
+                <Image src={`/game/creatures/${hatched.sp.id}.jpg`} alt={hatched.sp.name} fill sizes="400px" className="object-cover" />
+              </div>
             </div>
             <div className="text-2xl font-extrabold">{hatched.sp.name}</div>
             <div className="mt-1.5 flex justify-center">
@@ -514,13 +542,18 @@ function HomeTab({
                     className="bg-white rounded-3xl shadow p-3 text-left active:scale-[0.98] transition"
                   >
                     <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#FFF9EC]">
-                      <Image
-                        src={creatureImageSrc(sp.id, stage)}
-                        alt={sp.name}
-                        fill
-                        sizes="200px"
-                        className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""} ${needsHabitat ? "opacity-70" : ""}`}
-                      />
+                      <div
+                        className={`absolute inset-0 ${motionClass(sp.category)}`}
+                        style={{ animationDelay: `${(c.uid.charCodeAt(0) % 5) * 0.4}s` }}
+                      >
+                        <Image
+                          src={creatureImageSrc(sp.id, stage)}
+                          alt={sp.name}
+                          fill
+                          sizes="200px"
+                          className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""} ${needsHabitat ? "opacity-70" : ""}`}
+                        />
+                      </div>
                       <span className="absolute bottom-1.5 left-1.5 bg-black/55 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                         Lv.{c.level}
                       </span>
@@ -795,6 +828,7 @@ function CreatureModal({
   showToast: (msg: string) => void;
 }) {
   const [showFood, setShowFood] = useState(false);
+  const [jumping, setJumping] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const sp = creatureById(owned.speciesId);
@@ -830,13 +864,20 @@ function CreatureModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#FFF9EC] mb-3">
-          <Image
-            src={creatureImageSrc(sp.id, stage)}
-            alt={sp.name}
-            fill
-            sizes="400px"
-            className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""}`}
-          />
+          <div className="absolute inset-0 cursor-pointer" onClick={() => setJumping(true)}>
+            <div
+              className={`absolute inset-0 ${jumping ? "wt-jump" : motionClass(sp.category)}`}
+              onAnimationEnd={() => jumping && setJumping(false)}
+            >
+              <Image
+                src={creatureImageSrc(sp.id, stage)}
+                alt={sp.name}
+                fill
+                sizes="400px"
+                className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""}`}
+              />
+            </div>
+          </div>
           <span className="absolute bottom-2 left-2 bg-black/55 text-white text-sm font-bold px-2.5 py-1 rounded-full">
             Lv.{owned.level}
           </span>
@@ -845,6 +886,7 @@ function CreatureModal({
           </span>
           {stage >= 5 && <span className="absolute top-2 right-2 text-2xl">👑</span>}
         </div>
+        <p className="text-center text-[11px] font-bold text-gray-400 -mt-1.5 mb-2">タップすると ぴょん！と はねるよ</p>
 
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-2xl font-extrabold">{displayName}</span>
