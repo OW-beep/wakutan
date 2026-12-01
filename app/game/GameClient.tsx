@@ -63,6 +63,7 @@ function RarityBadge({ rarity }: { rarity: Creature["rarity"] }) {
 export default function GameClient() {
   const state = useGameState();
   const [tab, setTab] = useState<Tab>("home");
+  const [quizInProgress, setQuizInProgress] = useState(false);
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
   const [zukanId, setZukanId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -136,13 +137,16 @@ export default function GameClient() {
         />
       )}
 
-      {tab === "quiz" && (
+      {/* クイズは途中でも他タブへ行って戻れるよう、常にマウントして状態を保持する */}
+      <div className={tab === "quiz" ? "" : "hidden"}>
         <QuizTab
           eggAvailableToday={eggAvailableToday}
           hasCreatures={state.creatures.length > 0}
           onFinish={(correct) => finishRound(correct)}
+          onNavigate={(t) => setTab(t)}
+          onProgressChange={setQuizInProgress}
         />
-      )}
+      </div>
 
       {tab === "zukan" && (
         <section className="mt-4">
@@ -308,12 +312,17 @@ export default function GameClient() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`py-2.5 flex flex-col items-center gap-0.5 text-xs font-extrabold ${
+              className={`py-2.5 flex flex-col items-center gap-0.5 text-xs font-extrabold relative ${
                 tab === t ? "text-orange-600" : "text-gray-400"
               }`}
             >
               <span className="text-2xl leading-none">{emoji}</span>
               {label}
+              {t === "quiz" && quizInProgress && tab !== "quiz" && (
+                <span className="absolute top-1 right-1/2 translate-x-6 bg-rose-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
+                  とちゅう
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -566,10 +575,14 @@ function QuizTab({
   eggAvailableToday,
   hasCreatures,
   onFinish,
+  onNavigate,
+  onProgressChange,
 }: {
   eggAvailableToday: boolean;
   hasCreatures: boolean;
   onFinish: (correct: number) => { coinsGained: number; eggGained: boolean };
+  onNavigate: (tab: Tab) => void;
+  onProgressChange: (inProgress: boolean) => void;
 }) {
   const [phase, setPhase] = useState<"intro" | "playing" | "result">("intro");
   const [questions, setQuestions] = useState<GameQuestion[]>([]);
@@ -577,6 +590,11 @@ function QuizTab({
   const [correct, setCorrect] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [result, setResult] = useState<{ coinsGained: number; eggGained: boolean } | null>(null);
+
+  // クイズの途中かどうかを親（タブバーの「とちゅう」表示）に知らせる
+  useEffect(() => {
+    onProgressChange(phase === "playing");
+  }, [phase, onProgressChange]);
 
   const start = () => {
     setQuestions(generateRound());
@@ -655,6 +673,12 @@ function QuizTab({
           <button onClick={start} className="bg-orange-500 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow active:scale-95 transition">
             もういちど
           </button>
+          <button
+            onClick={() => onNavigate("home")}
+            className="bg-white text-gray-600 font-extrabold px-6 py-3.5 rounded-2xl shadow active:scale-95 transition"
+          >
+            🏠 ホームへ
+          </button>
         </div>
       </section>
     );
@@ -678,6 +702,27 @@ function QuizTab({
           />
         </div>
         <span className="text-sm font-extrabold text-emerald-600">⭕ {correct}</span>
+      </div>
+
+      {/* 途中でもホーム・おみせへ行けるボタン（戻れば続きからできる） */}
+      <div className="flex items-center gap-2 mb-3">
+        <button
+          onClick={() => onNavigate("home")}
+          className="bg-white rounded-full shadow px-4 py-2 text-sm font-extrabold text-gray-600 active:scale-95 transition"
+        >
+          🏠 ホームへ
+        </button>
+        <button
+          onClick={() => onNavigate("shop")}
+          className="bg-white rounded-full shadow px-4 py-2 text-sm font-extrabold text-gray-600 active:scale-95 transition"
+        >
+          🛒 おみせへ
+        </button>
+        <span className="text-[11px] font-bold text-gray-400 leading-tight">
+          とちゅうで やめても
+          <br />
+          もどれば つづきから できるよ
+        </span>
       </div>
 
       <div className="bg-white rounded-3xl shadow p-5 relative overflow-hidden">
