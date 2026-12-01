@@ -83,7 +83,7 @@ export default function Home() {
                   新登場！いきものゲーム
                 </h2>
                 <p className="text-base text-orange-900 mt-1">
-                  クイズに答えてコインをあつめ、たまごを孵化させて生き物を育てよう。全16種類の図鑑つき・無料
+                  クイズに答えて「わくポン」をあつめ、たまごを孵化させて生き物を育てよう。全16種類の図鑑つき・無料
                 </p>
               </div>
               <div className="ml-auto text-orange-700 font-extrabold text-lg shrink-0">▶ あそぶ</div>
@@ -872,6 +872,33 @@ export default function Home() {
 
         </div>
 
+      </section>
+
+      {/* 広告（A8.net） */}
+      <section className="px-4 pb-14">
+        <div className="mx-auto max-w-md text-center">
+          <p className="text-xs text-gray-400 mb-2">広告</p>
+          <a
+            href="https://px.a8.net/svt/ejp?a8mat=4BGWQB+FUYTRU+2P76+6WUC1"
+            rel="nofollow sponsored"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              width={300}
+              height={250}
+              alt=""
+              src="https://www20.a8.net/svt/bgt?aid=261129395959&wid=006&eno=01&mid=s00000012597001161000&mc=1"
+              className="mx-auto"
+            />
+          </a>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            width={1}
+            height={1}
+            src="https://www17.a8.net/0.gif?a8mat=4BGWQB+FUYTRU+2P76+6WUC1"
+            alt=""
+          />
+        </div>
       </section>
 
     </main>
