@@ -172,6 +172,12 @@ const learningArticles = [
     desc: "それぞれの良さを知って使い分けよう",
   },
   {
+    href: "/blog/smile-zemi-youji",
+    emoji: "🎒",
+    title: "スマイルゼミ幼児コースとは？料金・内容と紙ドリルとの使い分け",
+    desc: "タブレット通信教育の内容と料金を公式情報で紹介（PR）",
+  },
+  {
     href: "/blog/almost-can-do",
     emoji: "🎯",
     title: "「あと少しでできそう」を見極めるコツ",

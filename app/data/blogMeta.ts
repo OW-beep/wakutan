@@ -73,6 +73,7 @@ export const blogMeta: BlogMetaEntry[] = [
   { slug: "study-mistakes", title: "幼児の家庭学習でやってはいけないこと5つ", category: "学習習慣・声かけ" },
   { slug: "summer-study-schedule", title: "夏休みの家庭学習スケジュール例", category: "小学校入学準備" },
   { slug: "tablet-vs-paper", title: "タブレット学習と紙のドリル、どう使い分ける？", category: "教材の選び方" },
+  { slug: "smile-zemi-youji", title: "スマイルゼミ幼児コースとは？料金・内容と、紙ドリルとの使い分け", category: "教材の選び方" },
   { slug: "toys-vs-drills", title: "知育玩具とドリルどっち？", category: "教材の選び方" },
   { slug: "unpitsu-practice", title: "運筆練習が文字上達の近道になる理由", category: "ひらがな・文字" },
   { slug: "when-start-hiragana", title: "ひらがなは何歳から？無理なく始めるタイミングを解説", category: "ひらがな・文字" },

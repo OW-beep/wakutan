@@ -177,6 +177,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/morning-routine",
     "/blog/age-gap-siblings",
     "/blog/tablet-vs-paper",
+    "/blog/smile-zemi-youji",
     "/blog/almost-can-do",
 
     "/blog/money-education-age",
