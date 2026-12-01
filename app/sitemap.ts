@@ -115,6 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/category/age",
     "/category/parent",
     "/narai-shindan",
+    "/game",
     "/search",
 
     "/contact",

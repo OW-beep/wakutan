@@ -422,3 +422,33 @@ body {
     margin-bottom: 6px !important;
   }
 }
+
+/* ===== ゲームモード「いきものといっしょ」用アニメーション ===== */
+@keyframes wt-egg-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(4deg); }
+}
+.wt-egg-shake { animation: wt-egg-shake 0.9s ease-in-out infinite; transform-origin: 50% 90%; }
+
+@keyframes wt-pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.wt-pop-in { animation: wt-pop-in 0.45s ease-out both; }
+
+@keyframes wt-bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.wt-bounce-soft { animation: wt-bounce-soft 1.6s ease-in-out infinite; }
+
+@keyframes wt-feedback {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.wt-feedback { animation: wt-feedback 0.3s ease-out both; }

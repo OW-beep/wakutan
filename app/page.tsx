@@ -72,6 +72,26 @@ export default function Home() {
 
       </section>
 
+      {/* ゲームモードへの入口 */}
+      <section className="max-w-6xl mx-auto px-6 mb-10 print-hide">
+        <Link href="/game">
+          <div className="bg-gradient-to-r from-amber-100 to-orange-200 rounded-3xl px-8 py-6 shadow-lg hover:shadow-xl transition">
+            <div className="flex items-center gap-4">
+              <div className="text-5xl shrink-0">🐣</div>
+              <div>
+                <h2 className="text-2xl font-extrabold text-orange-800 leading-tight">
+                  新登場！いきものゲーム
+                </h2>
+                <p className="text-base text-orange-900 mt-1">
+                  クイズに答えてコインをあつめ、たまごを孵化させて生き物を育てよう。全16種類の図鑑つき・無料
+                </p>
+              </div>
+              <div className="ml-auto text-orange-700 font-extrabold text-lg shrink-0">▶ あそぶ</div>
+            </div>
+          </div>
+        </Link>
+      </section>
+
       {/* 今日のドリル */}
       <section className="max-w-6xl mx-auto px-6 mb-14">
 

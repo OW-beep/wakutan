@@ -127,6 +127,7 @@ export default function RootLayout({
               <Link href="/5">5さい</Link>
               <Link href="/6">6さい</Link>
               <Link href="/narai-shindan">習い事診断</Link>
+              <Link href="/game">🐣ゲーム</Link>
               <Link href="/articles">記事一覧</Link>
               <Link href="/favorites">⭐</Link>
               <Link href="/review">📌</Link>
