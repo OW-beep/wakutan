@@ -32,9 +32,12 @@ import {
   renameCreature,
   expForNextLevel,
   todayStr,
+  askedKeysToday,
+  recordAskedQuestions,
   type OwnedCreature,
 } from "@/lib/gameState";
 import { generateRound, type GameQuestion } from "@/lib/gameQuestions";
+import { moodOf, MOOD_FACE, lineFor } from "@/lib/creatureLines";
 
 type Tab = "home" | "quiz" | "zukan" | "shop";
 
@@ -133,6 +136,20 @@ export default function GameClient() {
         <div className="flex items-center gap-1.5 bg-white rounded-full shadow px-3.5 py-1.5 font-bold text-gray-600">
           🥚 × {state.eggs}
         </div>
+        <button
+          onClick={() => setTab("home")}
+          aria-label="ホームへ"
+          className="bg-white rounded-full shadow px-2.5 py-1.5 text-lg leading-none active:scale-95 transition"
+        >
+          🏠
+        </button>
+        <button
+          onClick={() => setTab("shop")}
+          aria-label="おみせへ"
+          className="bg-white rounded-full shadow px-2.5 py-1.5 text-lg leading-none active:scale-95 transition"
+        >
+          🛒
+        </button>
         <div className="ml-auto text-xs font-bold text-gray-500 text-right">
           なかま {state.creatures.length}/{state.capacity}
           <br />
@@ -168,6 +185,7 @@ export default function GameClient() {
           <p className="text-sm text-gray-500 mb-4">
             あつめた いきものは {ownedSpecies.size} しゅるい。レアな いきものほど ねだんが たかいよ。
           </p>
+          <NavButtons current="zukan" onNavigate={setTab} />
           <div className="grid grid-cols-2 gap-3">
             {CREATURES.map((c) => {
               const owned = ownedSpecies.has(c.id);
@@ -221,6 +239,7 @@ export default function GameClient() {
         <section className="mt-4">
           <h2 className="text-2xl font-extrabold mb-1">🛒 おみせ</h2>
           <p className="text-sm text-gray-500 mb-4">クイズで あつめた わくポンで、すみかや ごはんが かえるよ。</p>
+          <NavButtons current="shop" onNavigate={setTab} />
 
           {/* すみか（備品） */}
           <h3 className="font-extrabold mb-2">🏠 すみか（そだてる ばしょ）</h3>
@@ -321,6 +340,9 @@ export default function GameClient() {
               );
             })}
           </div>
+          <div className="mt-5">
+            <NavButtons current="shop" onNavigate={setTab} />
+          </div>
         </section>
       )}
 
@@ -365,6 +387,10 @@ export default function GameClient() {
             setSelectedUid(null);
             setTab("shop");
           }}
+          onGoHome={() => {
+            setSelectedUid(null);
+            setTab("home");
+          }}
           showToast={showToast}
         />
       )}
@@ -391,7 +417,27 @@ export default function GameClient() {
                   <p className="text-xs text-gray-400 mt-1">
                     しゅるい: {c.category} ／ すきな ごはん: {itemById(c.favoriteFood)?.name ?? "りんご"}
                   </p>
-                  <button onClick={() => setZukanId(null)} className="mt-4 w-full bg-gray-100 font-extrabold py-3 rounded-2xl">
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => {
+                        setZukanId(null);
+                        setTab("home");
+                      }}
+                      className="bg-orange-500 text-white font-extrabold py-3 rounded-2xl shadow active:scale-95 transition"
+                    >
+                      🏠 ホームへ
+                    </button>
+                    <button
+                      onClick={() => {
+                        setZukanId(null);
+                        setTab("shop");
+                      }}
+                      className="bg-white border-2 border-orange-200 text-orange-700 font-extrabold py-3 rounded-2xl active:scale-95 transition"
+                    >
+                      🛒 おみせへ
+                    </button>
+                  </div>
+                  <button onClick={() => setZukanId(null)} className="mt-2 w-full bg-gray-100 font-extrabold py-3 rounded-2xl">
                     とじる
                   </button>
                 </>
@@ -448,6 +494,16 @@ export default function GameClient() {
             >
               よろしくね！
             </button>
+            <button
+              onClick={() => {
+                if (hatchName.trim()) renameCreature(hatched.uid, hatchName);
+                setHatched(null);
+                setTab("shop");
+              }}
+              className="mt-2 w-full bg-white border-2 border-orange-200 text-orange-700 font-extrabold py-3 rounded-2xl active:scale-95 transition"
+            >
+              🛒 おみせを みる
+            </button>
           </div>
         </div>
       )}
@@ -458,6 +514,26 @@ export default function GameClient() {
           {toast}
         </div>
       )}
+    </div>
+  );
+}
+
+/* どこからでも ホーム・おみせへ行けるボタン */
+function NavButtons({ current, onNavigate }: { current: Tab; onNavigate: (t: Tab) => void }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 mb-4">
+      <button
+        onClick={() => onNavigate("home")}
+        className="bg-white border-2 border-orange-200 text-orange-700 font-extrabold py-3 rounded-2xl shadow-sm active:scale-95 transition"
+      >
+        🏠 ホームへ{current === "home" ? "（いまここ）" : ""}
+      </button>
+      <button
+        onClick={() => onNavigate("shop")}
+        className="bg-white border-2 border-orange-200 text-orange-700 font-extrabold py-3 rounded-2xl shadow-sm active:scale-95 transition"
+      >
+        🛒 おみせへ{current === "shop" ? "（いまここ）" : ""}
+      </button>
     </div>
   );
 }
@@ -479,6 +555,13 @@ function HomeTab({
   onSelect: (uid: string) => void;
   onGoQuiz: () => void;
 }) {
+  // セリフを定期的に切り替える
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 1), 9000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section className="mt-4 space-y-4">
       {/* たまごカード */}
@@ -535,6 +618,7 @@ function HomeTab({
                 if (!sp) return null;
                 const stage = stageOfLevel(c.level);
                 const needsHabitat = !state.habitats.includes(habitatForCategory(sp.category).id);
+                const mood = moodOf(c);
                 return (
                   <button
                     key={c.uid}
@@ -551,11 +635,14 @@ function HomeTab({
                           alt={sp.name}
                           fill
                           sizes="200px"
-                          className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""} ${needsHabitat ? "opacity-70" : ""}`}
+                          className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""} ${needsHabitat ? "opacity-70" : ""} ${mood === "sad" ? "saturate-[.55]" : ""}`}
                         />
                       </div>
                       <span className="absolute bottom-1.5 left-1.5 bg-black/55 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                         Lv.{c.level}
+                      </span>
+                      <span className="absolute top-1.5 right-1.5 bg-white/90 w-8 h-8 flex items-center justify-center rounded-full shadow-sm text-base">
+                        {MOOD_FACE[mood]}
                       </span>
                       <span className="absolute bottom-1.5 right-1.5 bg-orange-500/90 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
                         {stageName(sp.category, stage)}
@@ -568,6 +655,9 @@ function HomeTab({
                     </div>
                     <div className="mt-2 font-extrabold leading-tight">{c.name?.trim() || sp.name}</div>
                     {c.name?.trim() && <div className="text-[11px] text-gray-400">{sp.name}</div>}
+                    <div className="mt-2 bg-[#FFF9EC] border border-orange-100 rounded-2xl px-3 py-1.5 text-[13px] font-bold text-gray-700 leading-snug">
+                      💬 {lineFor(c, tick)}
+                    </div>
                     <div className="mt-1.5 space-y-1">
                       <StatusBar label="おなか" emoji="🍚" value={c.hunger} color="bg-orange-400" />
                       <StatusBar label="ごきげん" emoji="💛" value={c.happy} color="bg-pink-400" />
@@ -630,7 +720,10 @@ function QuizTab({
   }, [phase, onProgressChange]);
 
   const start = () => {
-    setQuestions(generateRound());
+    // 今日すでに出た問題は避けて生成し、出た問題を記録する（その日のかぶり防止）
+    const qs = generateRound(new Set(askedKeysToday()));
+    recordAskedQuestions(qs.map((q) => q.key));
+    setQuestions(qs);
     setIdx(0);
     setCorrect(0);
     setPicked(null);
@@ -762,7 +855,7 @@ function QuizTab({
         <div className="text-xs font-bold text-gray-400 mb-1">{q.genre}</div>
         <div className="text-2xl font-extrabold leading-snug min-h-16">{q.text}</div>
         {q.visual && (
-          <div className="mt-3 text-4xl leading-relaxed break-words bg-[#FFF9EC] rounded-2xl px-4 py-3 text-center">
+          <div className="mt-3 text-4xl leading-relaxed break-words whitespace-pre-line bg-[#FFF9EC] rounded-2xl px-4 py-3 text-center">
             {q.visual}
           </div>
         )}
@@ -818,6 +911,7 @@ function CreatureModal({
   items,
   habitats,
   onGoShop,
+  onGoHome,
   showToast,
 }: {
   owned: OwnedCreature;
@@ -825,12 +919,20 @@ function CreatureModal({
   items: Record<string, number>;
   habitats: string[];
   onGoShop: () => void;
+  onGoHome: () => void;
   showToast: (msg: string) => void;
 }) {
   const [showFood, setShowFood] = useState(false);
   const [jumping, setJumping] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState("");
+  // セリフを定期的に切り替える
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 1), 9000);
+    return () => clearInterval(id);
+  }, []);
+  const mood = moodOf(owned);
   const sp = creatureById(owned.speciesId);
   const levelBefore = useRef(owned.level);
   const displayName = owned.name?.trim() || sp?.name || "";
@@ -874,10 +976,13 @@ function CreatureModal({
                 alt={sp.name}
                 fill
                 sizes="400px"
-                className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""}`}
+                className={`object-cover ${stage === 2 ? "scale-[0.83]" : ""} ${mood === "sad" ? "saturate-[.55]" : ""}`}
               />
             </div>
           </div>
+          <span className="absolute top-2 left-2 bg-white/90 w-10 h-10 flex items-center justify-center rounded-full shadow text-xl">
+            {MOOD_FACE[mood]}
+          </span>
           <span className="absolute bottom-2 left-2 bg-black/55 text-white text-sm font-bold px-2.5 py-1 rounded-full">
             Lv.{owned.level}
           </span>
@@ -887,6 +992,10 @@ function CreatureModal({
           {stage >= 5 && <span className="absolute top-2 right-2 text-2xl">👑</span>}
         </div>
         <p className="text-center text-[11px] font-bold text-gray-400 -mt-1.5 mb-2">タップすると ぴょん！と はねるよ</p>
+
+        <div className="bg-[#FFF9EC] border border-orange-100 rounded-2xl px-4 py-2.5 text-sm font-bold text-gray-700 leading-snug mb-3">
+          💬 {lineFor(owned, tick)}
+        </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-2xl font-extrabold">{displayName}</span>
@@ -1069,7 +1178,21 @@ function CreatureModal({
           </div>
         )}
 
-        <button onClick={onClose} className="mt-3 w-full bg-gray-100 font-extrabold py-3 rounded-2xl">
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <button
+            onClick={onGoHome}
+            className="bg-orange-500 text-white font-extrabold py-3 rounded-2xl shadow active:scale-95 transition"
+          >
+            🏠 ホームへ
+          </button>
+          <button
+            onClick={onGoShop}
+            className="bg-white border-2 border-orange-200 text-orange-700 font-extrabold py-3 rounded-2xl active:scale-95 transition"
+          >
+            🛒 おみせへ
+          </button>
+        </div>
+        <button onClick={onClose} className="mt-2 w-full bg-gray-100 font-extrabold py-3 rounded-2xl">
           とじる
         </button>
       </div>
