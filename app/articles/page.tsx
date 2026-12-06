@@ -178,6 +178,12 @@ const learningArticles = [
     desc: "タブレット通信教育の内容と料金を公式情報で紹介（PR）",
   },
   {
+    href: "/blog/yondemy",
+    emoji: "📚",
+    title: "ヨンデミーとは？料金・何歳からかを公式情報で紹介",
+    desc: "読書にハマるオンライン習い事の料金と無料体験（PR）",
+  },
+  {
     href: "/blog/almost-can-do",
     emoji: "🎯",
     title: "「あと少しでできそう」を見極めるコツ",
@@ -269,6 +275,12 @@ const parentArticles = [
     emoji: "🍼",
     title: "赤ちゃん返りが心配になったら",
     desc: "よくあることと知っておきたい3つのポイント",
+  },
+  {
+    href: "/blog/berpy-baby-toys",
+    emoji: "👶",
+    title: "Berpy（バーピー）とは？シリコンの歯固めと出産祝い",
+    desc: "下の子へのベビーおもちゃ選びを公式情報で紹介（PR）",
   },
   {
     href: "/blog/self-time-childcare",

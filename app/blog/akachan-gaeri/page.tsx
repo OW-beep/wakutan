@@ -7,6 +7,7 @@ import ArticleSummary from "@/app/components/ArticleSummary";
 import ArticleNextSteps from "@/app/components/ArticleNextSteps";
 import FavoriteButton from "@/app/components/FavoriteButton";
 import AdUnit from "@/app/components/AdUnit";
+import A8CampaignBanner from "@/app/components/A8CampaignBanner";
 import { IN_ARTICLE_AD_SLOT } from "@/app/data/adSlots";
 import { searchRakutenItems } from "@/lib/rakuten";
 import RakutenProducts from "@/app/components/RakutenProducts";
@@ -267,6 +268,23 @@ export default async function Page() {
           drills={[{"href": "/print", "label": "印刷して使う", "desc": "上の子だけの5分に、1枚だけ一緒に。"}, {"href": "/5", "label": "5歳向けドリルを見る", "desc": "1問だけ一緒に取り組むのも、おすすめです。"}, {"href": "/4", "label": "4歳向けドリルを見る", "desc": "ジャンル別に、1回のプリントで終わる分量の問題を毎日更新しています。"}]}
           articles={[{"slug": "self-time-childcare", "desc": "自分の時間が全然ないと感じたときの、3つの視点。"}, {"slug": "age-gap-siblings", "desc": "きょうだいで年齢が離れているときの、家庭学習の進め方。"}, {"slug": "morning-routine", "desc": "朝のバタバタを減らす工夫。上の子に任せることの決め方。"}, {"slug": "busy-parent-5min", "desc": "忙しい日でも続けやすい、1日5分の進め方。"}]}
         />
+
+        <div className="bg-orange-50 border border-orange-100 rounded-2xl p-5 my-8">
+          <p className="font-bold mb-2">👶 下の子のおもちゃ選びに【PR】</p>
+          <p className="leading-7">
+            下の子が歯固めを使う時期になったら、食品グレードシリコンのベビーグッズブランド「Berpy（バーピー）」も候補のひとつです。対象月齢や出産祝いのポイントは、
+            <Link href="/blog/berpy-baby-toys" className="text-orange-600 font-bold hover:underline">
+              Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方
+            </Link>
+            の記事で紹介しています。
+          </p>
+          <A8CampaignBanner
+            href="https://px.a8.net/svt/ejp?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
+            imgSrc="https://www23.a8.net/svt/bgt?aid=261202435454&wid=006&eno=01&mid=s00000027145001003000&mc=1"
+            pixelSrc="https://www13.a8.net/0.gif?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
+            alt="Berpy"
+          />
+        </div>
 
         <RakutenProducts items={products} title="きょうだいで読みたい絵本" />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />

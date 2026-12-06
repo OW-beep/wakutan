@@ -74,6 +74,8 @@ export const blogMeta: BlogMetaEntry[] = [
   { slug: "summer-study-schedule", title: "夏休みの家庭学習スケジュール例", category: "小学校入学準備" },
   { slug: "tablet-vs-paper", title: "タブレット学習と紙のドリル、どう使い分ける？", category: "教材の選び方" },
   { slug: "smile-zemi-youji", title: "スマイルゼミ幼児コースとは？料金・内容と、紙ドリルとの使い分け", category: "教材の選び方" },
+  { slug: "yondemy", title: "ヨンデミーとは？口コミで話題の読書の習い事、料金・何歳からかを公式情報で紹介", category: "教材の選び方" },
+  { slug: "berpy-baby-toys", title: "Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方と出産祝いのポイント", category: "保護者向け" },
   { slug: "hiragana-kagami-moji", title: "ひらがなの鏡文字（さかさ文字）はいつまで？見守り方と直し方のコツ", category: "ひらがな・文字" },
   { slug: "tashizan-itsukara", title: "たし算はいつから？年長〜入学前の目安と、家でできる遊び方", category: "かず・さんすう" },
   { slug: "toys-vs-drills", title: "知育玩具とドリルどっち？", category: "教材の選び方" },

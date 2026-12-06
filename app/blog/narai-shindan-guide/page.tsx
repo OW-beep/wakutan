@@ -238,6 +238,17 @@ export default async function Page() {
           </Link>
         </div>
 
+        <div className="bg-orange-50 border border-orange-100 rounded-2xl p-5 my-8">
+          <p className="font-bold mb-2">📚 読書の習い事という選択肢</p>
+          <p className="leading-7">
+            習い事の候補には、「読書」そのものを習慣にするオンライン習い事もあります。読書にハマるオンライン習い事「ヨンデミー」の料金・対象年齢・無料体験の条件は、
+            <Link href="/blog/yondemy" className="text-orange-600 font-bold hover:underline">
+              ヨンデミーとは？料金・何歳からかを公式情報で紹介
+            </Link>
+            の記事でまとめています（PRを含みます）。
+          </p>
+        </div>
+
                 <ArticleNextSteps
           drills={[{"href": "/5", "label": "5歳向けドリルを見る", "desc": "習い事とのバランスを見ながら、家庭学習は短い時間で。"}, {"href": "/4", "label": "4歳向けドリルを見る", "desc": "ジャンル別に、1回のプリントで終わる分量の問題を毎日更新しています。"}, {"href": "/print", "label": "印刷して使う", "desc": "今日のドリルを印刷して、机で取り組めます。"}]}
           articles={[{"slug": "skills-by-age", "desc": "4歳・5歳・6歳の発達段階別「今」伸ばしたい力。"}, {"slug": "toys-vs-drills", "desc": "知育玩具とドリル、どう使い分ける？"}, {"slug": "kodomo-hikaku-tebanasu", "desc": "周りの子が気になるときの、3つの視点。"}, {"slug": "school-preparation", "desc": "小学校入学前に身につけたい力。"}, {"slug": "child-hates-lesson", "desc": "始めたあとに嫌がったときの、原因の見分け方とやめる目安。"}]}

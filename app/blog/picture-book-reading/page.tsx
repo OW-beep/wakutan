@@ -151,6 +151,17 @@ export default async function Page() {
           公開日：2026年11月6日　/　最終更新日：2026年11月6日
         </div>
 
+        <div className="bg-orange-50 border border-orange-100 rounded-2xl p-5 my-8">
+          <p className="font-bold mb-2">📚 「自分で読む」に進んだら</p>
+          <p className="leading-7">
+            読み聞かせで本に親しんだあと、一人で文字を読めるようになってきたら、次の段階は「自分で本を選んで読む」習慣づくりです。読書に特化したオンライン習い事「ヨンデミー」の料金や対象年齢は、
+            <Link href="/blog/yondemy" className="text-orange-600 font-bold hover:underline">
+              ヨンデミーとは？料金・何歳からかを公式情報で紹介
+            </Link>
+            の記事でまとめています（PRを含みます）。
+          </p>
+        </div>
+
         <ArticleNextSteps
           drills={[{"href": "/4/hiragana", "label": "4歳向けひらがなを見る", "desc": "絵を見て正しい言葉を選ぶ、読みの力を育てる問題。"}, {"href": "/5/hiragana", "label": "5歳向けひらがな", "desc": "読みに慣れてきたら、次のステップとして。"}, {"href": "/print", "label": "印刷して使う", "desc": "今日のドリルを印刷して、机で取り組めます。"}]}
           articles={[{"slug": "hiragana-fun", "desc": "ひらがなを楽しく覚える方法。知っている文字探しから。"}, {"slug": "bedtime-routine", "desc": "寝る前の過ごし方。「全部やる」をやめて穏やかになった話。"}, {"slug": "when-start-hiragana", "desc": "ひらがなは何歳から？無理なく始めるタイミング。"}, {"slug": "katakana-start", "desc": "カタカナはいつから？一緒に読むところから。"}]}
