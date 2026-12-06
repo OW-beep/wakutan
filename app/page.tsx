@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import TodayEncouragement from "@/app/components/TodayEncouragement";
+import A8CampaignBanner from "@/app/components/A8CampaignBanner";
+import { getLatestArticles } from "@/app/data/blogMeta";
 
 export const metadata: Metadata = {
   title: "4歳〜6歳向け無料知育ドリル",
@@ -14,26 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  // 新着記事は blogMeta の公開日から自動で新しい順に表示する
+  const latestArticles = getLatestArticles(6);
+
   return (
     <main>
-
-      {/* 運営者より：トップの目立つ位置に、運営者の情報への入口を置く */}
-      <aside aria-label="運営者より" className="print-hide max-w-6xl mx-auto px-6 pt-4">
-        <p className="rounded-2xl bg-[#12243b] px-5 py-3 text-sm leading-7 text-slate-300">
-          <span className="font-bold text-slate-100">運営者より：</span>{" "}
-          <Link href="/about#reason" className="inline-block whitespace-nowrap underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
-            「わくたん」を作った理由
-          </Link>
-          {" ・ "}
-          <Link href="/about#operator" className="inline-block whitespace-nowrap underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
-            運営者情報
-          </Link>
-          {" ・ "}
-          <Link href="/blog/how-4year-learn" className="underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
-            4歳の勉強はどこまで？わが家の場面から
-          </Link>
-        </p>
-      </aside>
 
       {/* ヒーロー */}
       <section className="max-w-6xl mx-auto px-6 py-6">
@@ -68,9 +55,42 @@ export default function Home() {
             年齢別・カテゴリ別に幅広いジャンルのオリジナル問題を無料で公開しています。
           </p>
 
+          <div className="flex flex-wrap gap-3 mt-4 print-hide">
+            <a
+              href="#today-drill"
+              className="bg-orange-500 text-white px-5 py-2.5 rounded-xl font-bold shadow hover:opacity-90 transition wt-btn-pop"
+            >
+              ▶ 今日のドリルを見る
+            </a>
+            <a
+              href="#new-articles"
+              className="bg-white text-orange-700 px-5 py-2.5 rounded-xl font-bold shadow hover:bg-orange-50 transition"
+            >
+              🆕 新着記事を読む
+            </a>
+          </div>
+
         </div>
 
       </section>
+
+      {/* 運営者より：ヒーロー直下に、運営者の情報への入口を置く */}
+      <aside aria-label="運営者より" className="print-hide max-w-6xl mx-auto px-6 pt-4">
+        <p className="rounded-2xl bg-[#12243b] px-5 py-3 text-sm leading-7 text-slate-300">
+          <span className="font-bold text-slate-100">運営者より：</span>{" "}
+          <Link href="/about#reason" className="inline-block whitespace-nowrap underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
+            「わくたん」を作った理由
+          </Link>
+          {" ・ "}
+          <Link href="/about#operator" className="inline-block whitespace-nowrap underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
+            運営者情報
+          </Link>
+          {" ・ "}
+          <Link href="/blog/how-4year-learn" className="underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
+            4歳の勉強はどこまで？わが家の場面から
+          </Link>
+        </p>
+      </aside>
 
       {/* ゲームモードへの入口 */}
       <section className="max-w-6xl mx-auto px-6 mb-10 print-hide">
@@ -93,7 +113,7 @@ export default function Home() {
       </section>
 
       {/* 今日のドリル */}
-      <section className="max-w-6xl mx-auto px-6 mb-14">
+      <section id="today-drill" className="max-w-6xl mx-auto px-6 mb-14 scroll-mt-6">
 
         <h2 className="text-3xl font-bold mb-6">
           🎯 今日のドリル
@@ -281,6 +301,56 @@ export default function Home() {
 
       </section>
 
+      {/* 新着記事（blogMeta の公開日から自動表示） */}
+      <section id="new-articles" className="max-w-6xl mx-auto px-6 mb-14 scroll-mt-6">
+
+        <h2 className="text-3xl font-bold mb-6">
+          🆕 新着記事
+        </h2>
+
+        <div className="grid md:grid-cols-2 gap-4">
+
+          {latestArticles.map((a, i) => (
+            <Link
+              key={a.slug}
+              href={`/blog/${a.slug}`}
+              className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
+            >
+              <div className="flex items-center gap-3 mb-2">
+                {i < 2 && (
+                  <span className="bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                    NEW
+                  </span>
+                )}
+                <time dateTime={a.date} className="text-sm text-orange-600 font-bold">
+                  {a.date.replaceAll("-", ".")}
+                </time>
+                <span className="text-xs text-gray-500 bg-gray-100 rounded-full px-2 py-0.5">
+                  {a.category}
+                </span>
+              </div>
+
+              <h3 className="text-xl font-bold mb-2">
+                {a.title}
+              </h3>
+            </Link>
+          ))}
+
+        </div>
+
+        <div className="text-center mt-8">
+
+          <Link
+            href="/articles"
+            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 transition wt-btn-pop"
+          >
+            記事一覧を見る →
+          </Link>
+
+        </div>
+
+      </section>
+
       {/* おすすめ記事 */}
       <section className="max-w-6xl mx-auto px-6 mb-14">
 
@@ -289,6 +359,32 @@ export default function Home() {
         </h2>
 
         <div className="grid md:grid-cols-2 gap-4">
+
+          <Link
+            href="/blog/yondemy"
+            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
+          >
+            <h3 className="font-bold text-lg mb-2">
+              📚 ヨンデミーとは？料金・何歳からかを公式情報で紹介
+            </h3>
+            <p className="text-gray-600 text-sm">
+              読書にハマるオンライン習い事「ヨンデミー」の料金・対象年齢・
+              無料体験を、公式情報とわが家の体験から紹介します。
+            </p>
+          </Link>
+
+          <Link
+            href="/blog/smile-zemi-youji"
+            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
+          >
+            <h3 className="font-bold text-lg mb-2">
+              🎒 スマイルゼミ幼児コースとは？料金・内容と、紙ドリルとの使い分け
+            </h3>
+            <p className="text-gray-600 text-sm">
+              タブレット教材の料金と内容、紙ドリルとの使い分け、
+              向いている家庭・向いていない家庭を整理しました。
+            </p>
+          </Link>
 
           <Link
             href="/blog/how-4year-learn"
@@ -355,206 +451,9 @@ export default function Home() {
             </p>
           </Link>
 
-          <Link
-            href="/blog/why-drill"
-            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-          >
-            <h3 className="font-bold text-lg mb-2">
-              🧠 なぜドリル学習が効果的？
-            </h3>
-            <p className="text-gray-600 text-sm">
-              「幼児にドリルは早い？」という疑問に、
-              考える力や学習習慣との関係から答えます。
-            </p>
-          </Link>
-
-          <Link
-            href="/blog/5min-study"
-            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-          >
-            <h3 className="font-bold text-lg mb-2">
-              ⏰ 毎日5分学習の効果
-            </h3>
-            <p className="text-gray-600 text-sm">
-              短時間でも毎日続けることが、なぜ学習習慣づくりに
-              効果的なのかを紹介します。
-            </p>
-          </Link>
-
         </div>
 
       </section>
-
-      {/* 新着記事 */}
-      <section className="max-w-6xl mx-auto px-6 mb-14">
-
-        <h2 className="text-3xl font-bold mb-6">
-          🆕 新着記事
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-4">
-
-          <Link
-            href="/blog/school-checklist"
-            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-          >
-            <div className="text-sm text-orange-600 font-bold mb-2">
-              NEW
-            </div>
-
-            <h3 className="text-xl font-bold mb-2">
-              🎒 小学校入学準備チェックリスト
-            </h3>
-
-            <p className="text-gray-600 text-sm">
-              学用品だけでなく、生活リズムや「話を聞く力」など、
-              入学前に本当に大切な準備を3つの観点で整理しました。
-            </p>
-
-          </Link>
-
-          <Link
-            href="/blog/sansu-weak-6year"
-            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-          >
-            <div className="text-sm text-orange-600 font-bold mb-2">
-              NEW
-            </div>
-
-            <h3 className="text-xl font-bold mb-2">
-              🔢 6歳で算数が苦手でも大丈夫！
-            </h3>
-
-            <p className="text-gray-600 text-sm">
-              計算の速さより大切な「数の感覚」の育て方と、
-              間違いへの向き合い方を紹介します。
-            </p>
-
-          </Link>
-
-          <Link
-            href="/blog/hiragana-worry-5year"
-            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-          >
-            <h3 className="text-xl font-bold mb-2">
-              🔤 5歳でひらがなが書けない・読めないときの関わり方
-            </h3>
-
-            <p className="text-gray-600 text-sm">
-              周りと比べて焦ってしまう保護者の方へ。
-              無理強いせず興味を引き出すステップを紹介します。
-            </p>
-
-          </Link>
-
-          <Link
-            href="/blog/concentration-4year"
-            className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-          >
-            <h3 className="text-xl font-bold mb-2">
-              🎯 4歳なのに集中できない…
-            </h3>
-
-            <p className="text-gray-600 text-sm">
-              4歳の集中力の目安と、1日5分からの
-              スモールスタートのコツを紹介します。
-            </p>
-
-          </Link>
-
-        </div>
-
-        <div className="text-center mt-8">
-
-          <Link
-            href="/articles"
-            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 transition wt-btn-pop"
-          >
-            記事一覧を見る →
-          </Link>
-
-        </div>
-
-      </section>
-
-      {/* 人気のドリルカテゴリ */}
-      <section className="max-w-4xl mx-auto px-6 mb-14">
-
-        <h2 className="text-3xl font-bold mb-6">
-          📚 人気のドリルカテゴリ
-        </h2>
-
-        <p className="text-gray-600 mb-6">
-          算数・論理・パターン認識・ひらがな・仲間分けなど、
-          学びたい内容から選んで、対象の年齢をタップしてください。
-        </p>
-
-        <div className="space-y-3">
-          {[
-            { emoji: "🔢", title: "算数ドリル", desc: "数を数える・たし算/ひきざんの基礎を学ぼう", key: "sansu", ages: [4, 5, 6] },
-            { emoji: "🧠", title: "論理問題", desc: "きまりを見つけて考える力を育てよう", key: "ronri", ages: [4, 5, 6] },
-            { emoji: "🔍", title: "すいり問題", desc: "「なぜ？」を考える、地頭を鍛える推理問題", key: "suiri", ages: [4, 5, 6] },
-            { emoji: "🚩", title: "こっき問題", desc: "世界の国旗を観察して、模様の特徴を見つける問題", key: "kokki", ages: [4, 5, 6] },
-            { emoji: "🔷", title: "パターン問題", desc: "規則性を見つける力を育てよう", key: "pattern", ages: [4, 5, 6] },
-            { emoji: "🔤", title: "ひらがな", desc: "文字への興味・読み書きの力を育てよう", key: "hiragana", ages: [4, 5, 6] },
-            { emoji: "📦", title: "仲間分け問題", desc: "分類する力を育てよう", key: "nakamawake", ages: [4, 5, 6] },
-            { emoji: "⚖️", title: "くらべっこ問題", desc: "大小・多い少ないを比べよう", key: "kurabekko", ages: [4, 5, 6] },
-            { emoji: "🔀", title: "なかまはずれ問題", desc: "ちがうものを見つけよう", key: "nakamahazure", ages: [4, 5, 6] },
-            { emoji: "📖", title: "もじの読み解き問題", desc: "文章を読んで答えよう", key: "moji", ages: [5, 6] },
-            { emoji: "🕐", title: "とけいの問題", desc: "時計の読み方を学ぼう", key: "tokei", ages: [6] },
-            { emoji: "🧩", title: "なぞなぞ問題", desc: "ヒントから答えを考えよう", key: "nazonazo", ages: [4, 5, 6] },
-            { emoji: "💰", title: "おかね問題", desc: "硬貨を数えたり、おつりの計算に挑戦しよう", key: "okane", ages: [4, 5, 6] },
-            { emoji: "🧊", title: "つみき問題", desc: "つみきの数をかぞえよう", key: "tsumiki", ages: [4, 5, 6] },
-            { emoji: "✏️", title: "おなじかたち問題", desc: "点をむすんで図形をかきうつそう", key: "onajikatachi", ages: [4, 5, 6] },
-            { emoji: "🔄", title: "くるくるパズル", desc: "図形をまわすと どうなるかな？", key: "kaiten", ages: [4, 5, 6] },
-            { emoji: "🪞", title: "かがみうつし", desc: "かがみに うつしたように かきうつそう", key: "sentaisho", ages: [4, 5, 6] },
-            { emoji: "🔭", title: "どこからみる？", desc: "上から・横から見たら どんな形？", key: "mikata", ages: [4, 5, 6] },
-            { emoji: "🛍️", title: "おつりの けいさん", desc: "10円玉の かずで おつりを けいさん", key: "otsuri", ages: [5, 6] },
-            { emoji: "💴", title: "おかねの けいさん", desc: "コインの ごうけいと ねだんの たしざん", key: "okane-keisan", ages: [5, 6] },
-            { emoji: "🔻", title: "くりさがりひきざん", desc: "10から ひいて けいさん（うすい ほじょつき）", key: "kurisagari", ages: [5, 6] },
-            { emoji: "🔟", title: "くりあがりたしざん", desc: "10を つくって けいさん（うすい ほじょつき）", key: "kuriagari", ages: [5, 6] },
-            { emoji: "🧮", title: "ますけいさん", desc: "たし算を タイマーで はかろう（点数つき）", key: "masu", ages: [4, 5, 6] },
-            { emoji: "💬", title: "ぴったりことば", desc: "絵を見て ぴったりのことばを なぞり書き", key: "keiyoushi", ages: [4, 5, 6] },
-          ].map((c) => (
-
-            <div
-              key={c.key}
-              className="flex flex-wrap items-center gap-4 bg-white rounded-2xl shadow p-4"
-            >
-              <div className="wt-icon-badge bg-gradient-to-br from-yellow-100 to-orange-100 w-12 h-12 text-2xl shrink-0">{c.emoji}</div>
-
-              <div className="flex-1 min-w-[180px]">
-                <h3 className="font-bold text-lg">{c.title}</h3>
-                <p className="text-gray-600 text-sm">{c.desc}</p>
-              </div>
-
-              <div className="flex gap-2 shrink-0">
-                {[4, 5, 6].map((age) => (
-                  c.ages.includes(age) ? (
-                    <Link
-                      key={age}
-                      href={`/${age}/${c.key}`}
-                      className="px-3 py-1.5 rounded-full bg-orange-50 text-orange-700 font-bold text-sm hover:bg-orange-100 transition"
-                    >
-                      {age}歳
-                    </Link>
-                  ) : (
-                    <span
-                      key={age}
-                      className="px-3 py-1.5 rounded-full bg-gray-50 text-gray-300 font-bold text-sm"
-                    >
-                      {age}歳
-                    </span>
-                  )
-                ))}
-              </div>
-
-            </div>
-
-          ))}
-        </div>
-
-      </section>      
 
       {/* 人気記事 */}
       <section className="max-w-6xl mx-auto px-6 mb-14">
@@ -624,6 +523,85 @@ export default function Home() {
         </div>
 
       </section>
+
+      {/* 人気のドリルカテゴリ */}
+      <section className="max-w-4xl mx-auto px-6 mb-14">
+
+        <h2 className="text-3xl font-bold mb-6">
+          📚 人気のドリルカテゴリ
+        </h2>
+
+        <p className="text-gray-600 mb-6">
+          算数・論理・パターン認識・ひらがな・仲間分けなど、
+          学びたい内容から選んで、対象の年齢をタップしてください。
+        </p>
+
+        <div className="space-y-3">
+          {[
+            { emoji: "🔢", title: "算数ドリル", desc: "数を数える・たし算/ひきざんの基礎を学ぼう", key: "sansu", ages: [4, 5, 6] },
+            { emoji: "🧠", title: "論理問題", desc: "きまりを見つけて考える力を育てよう", key: "ronri", ages: [4, 5, 6] },
+            { emoji: "🔍", title: "すいり問題", desc: "「なぜ？」を考える、地頭を鍛える推理問題", key: "suiri", ages: [4, 5, 6] },
+            { emoji: "🚩", title: "こっき問題", desc: "世界の国旗を観察して、模様の特徴を見つける問題", key: "kokki", ages: [4, 5, 6] },
+            { emoji: "🔷", title: "パターン問題", desc: "規則性を見つける力を育てよう", key: "pattern", ages: [4, 5, 6] },
+            { emoji: "🔤", title: "ひらがな", desc: "文字への興味・読み書きの力を育てよう", key: "hiragana", ages: [4, 5, 6] },
+            { emoji: "📦", title: "仲間分け問題", desc: "分類する力を育てよう", key: "nakamawake", ages: [4, 5, 6] },
+            { emoji: "⚖️", title: "くらべっこ問題", desc: "大小・多い少ないを比べよう", key: "kurabekko", ages: [4, 5, 6] },
+            { emoji: "🔀", title: "なかまはずれ問題", desc: "ちがうものを見つけよう", key: "nakamahazure", ages: [4, 5, 6] },
+            { emoji: "📖", title: "もじの読み解き問題", desc: "文章を読んで答えよう", key: "moji", ages: [5, 6] },
+            { emoji: "🕐", title: "とけいの問題", desc: "時計の読み方を学ぼう", key: "tokei", ages: [6] },
+            { emoji: "🧩", title: "なぞなぞ問題", desc: "ヒントから答えを考えよう", key: "nazonazo", ages: [4, 5, 6] },
+            { emoji: "💰", title: "おかね問題", desc: "硬貨を数えたり、おつりの計算に挑戦しよう", key: "okane", ages: [4, 5, 6] },
+            { emoji: "🧊", title: "つみき問題", desc: "つみきの数をかぞえよう", key: "tsumiki", ages: [4, 5, 6] },
+            { emoji: "✏️", title: "おなじかたち問題", desc: "点をむすんで図形をかきうつそう", key: "onajikatachi", ages: [4, 5, 6] },
+            { emoji: "🔄", title: "くるくるパズル", desc: "図形をまわすと どうなるかな？", key: "kaiten", ages: [4, 5, 6] },
+            { emoji: "🪞", title: "かがみうつし", desc: "かがみに うつしたように かきうつそう", key: "sentaisho", ages: [4, 5, 6] },
+            { emoji: "🔭", title: "どこからみる？", desc: "上から・横から見たら どんな形？", key: "mikata", ages: [4, 5, 6] },
+            { emoji: "🛍️", title: "おつりの けいさん", desc: "10円玉の かずで おつりを けいさん", key: "otsuri", ages: [5, 6] },
+            { emoji: "💴", title: "おかねの けいさん", desc: "コインの ごうけいと ねだんの たしざん", key: "okane-keisan", ages: [5, 6] },
+            { emoji: "🔻", title: "くりさがりひきざん", desc: "10から ひいて けいさん（うすい ほじょつき）", key: "kurisagari", ages: [5, 6] },
+            { emoji: "🔟", title: "くりあがりたしざん", desc: "10を つくって けいさん（うすい ほじょつき）", key: "kuriagari", ages: [5, 6] },
+            { emoji: "🧮", title: "ますけいさん", desc: "たし算を タイマーで はかろう（点数つき）", key: "masu", ages: [4, 5, 6] },
+            { emoji: "💬", title: "ぴったりことば", desc: "絵を見て ぴったりのことばを なぞり書き", key: "keiyoushi", ages: [4, 5, 6] },
+          ].map((c) => (
+
+            <div
+              key={c.key}
+              className="flex flex-wrap items-center gap-4 bg-white rounded-2xl shadow p-4"
+            >
+              <div className="wt-icon-badge bg-gradient-to-br from-yellow-100 to-orange-100 w-12 h-12 text-2xl shrink-0">{c.emoji}</div>
+
+              <div className="flex-1 min-w-[180px]">
+                <h3 className="font-bold text-lg">{c.title}</h3>
+                <p className="text-gray-600 text-sm">{c.desc}</p>
+              </div>
+
+              <div className="flex gap-2 shrink-0">
+                {[4, 5, 6].map((age) => (
+                  c.ages.includes(age) ? (
+                    <Link
+                      key={age}
+                      href={`/${age}/${c.key}`}
+                      className="px-3 py-2 rounded-full bg-orange-50 text-orange-700 font-bold text-sm hover:bg-orange-100 transition"
+                    >
+                      {age}歳
+                    </Link>
+                  ) : (
+                    <span
+                      key={age}
+                      className="px-3 py-1.5 rounded-full bg-gray-50 text-gray-300 font-bold text-sm"
+                    >
+                      {age}歳
+                    </span>
+                  )
+                ))}
+              </div>
+
+            </div>
+
+          ))}
+        </div>
+
+      </section>      
 
       {/* わくたんとは？ */}
       <section className="max-w-4xl mx-auto px-6 mb-14">
@@ -899,6 +877,24 @@ export default function Home() {
             alt=""
           />
         </div>
+      </section>
+
+      {/* 広告（A8.net・Berpy）：下の子向けベビーグッズの紹介記事への導線つき */}
+      <section className="px-4 pb-14">
+        <p className="text-center text-sm text-gray-600 mb-1">
+          下の子（赤ちゃん）がいるご家庭へ：
+          <Link
+            href="/blog/berpy-baby-toys"
+            className="text-orange-600 font-bold underline underline-offset-4 hover:text-orange-700"
+          >
+            Berpyの歯固め・ベビーおもちゃの選び方と出産祝いのポイント
+          </Link>
+        </p>
+        <A8CampaignBanner
+          href="https://px.a8.net/svt/ejp?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
+          imgSrc="https://www23.a8.net/svt/bgt?aid=261202435454&wid=006&eno=01&mid=s00000027145001003000&mc=1"
+          pixelSrc="https://www13.a8.net/0.gif?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
+        />
       </section>
 
     </main>
