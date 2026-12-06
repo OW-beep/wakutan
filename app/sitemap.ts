@@ -178,6 +178,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/age-gap-siblings",
     "/blog/tablet-vs-paper",
     "/blog/smile-zemi-youji",
+    "/blog/hiragana-kagami-moji",
+    "/blog/tashizan-itsukara",
     "/blog/almost-can-do",
 
     "/blog/money-education-age",

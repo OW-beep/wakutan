@@ -210,6 +210,18 @@ const japaneseArticles = [
     title: "数字は何歳から覚える？",
     desc: "数字学習の進め方",
   },
+  {
+    href: "/blog/hiragana-kagami-moji",
+    emoji: "🪞",
+    title: "ひらがなの鏡文字はいつまで？",
+    desc: "さかさ文字の見守り方と直し方のコツ",
+  },
+  {
+    href: "/blog/tashizan-itsukara",
+    emoji: "➕",
+    title: "たし算はいつから？",
+    desc: "年長〜入学前の目安と家でできる遊び方",
+  },
 ];
 
 const playArticles = [
