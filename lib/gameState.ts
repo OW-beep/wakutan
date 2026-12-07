@@ -45,6 +45,8 @@ export interface GameState {
   capacity: number;
   /** 買った すみか（備品）のID一覧 */
   habitats: string[];
+  /** 今日出題した問題のキー（同じ日に同じ問題を出しすぎないため） */
+  questionLog: { date: string; keys: string[] };
   totalRounds: number;
   totalCorrect: number;
 }
@@ -57,6 +59,7 @@ export const EMPTY_STATE: GameState = {
   items: {},
   capacity: 3,
   habitats: [],
+  questionLog: { date: "", keys: [] },
   totalRounds: 0,
   totalCorrect: 0,
 };
@@ -119,6 +122,24 @@ export function useGameState(): GameState {
 
 export function updateGame(mutator: (s: GameState) => GameState): void {
   writeState(mutator(readState()));
+}
+
+/** 今日すでに出題した問題のキー一覧（日付が変わっていたら空） */
+export function askedKeysToday(): string[] {
+  const s = readState();
+  return s.questionLog.date === todayStr() ? s.questionLog.keys : [];
+}
+
+/** 出題した問題のキーを今日の記録に追加する（同じ日の かぶり防止） */
+export function recordAskedQuestions(keys: string[]): void {
+  updateGame((s) => {
+    const today = todayStr();
+    const merged = s.questionLog.date === today ? [...s.questionLog.keys] : [];
+    for (const k of keys) {
+      if (!merged.includes(k)) merged.push(k);
+    }
+    return { ...s, questionLog: { date: today, keys: merged.slice(-300) } };
+  });
 }
 
 /** レベルアップに必要な経験値（レベルが上がるほど少しずつ増える） */
