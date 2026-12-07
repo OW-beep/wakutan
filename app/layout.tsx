@@ -145,7 +145,7 @@ export default function RootLayout({
         <footer className="bg-white border-t mt-20 print-hide">
           <div className="max-w-6xl mx-auto px-6 py-10">
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-[1fr_2fr] gap-8">
 
               <div>
                 <h3 className="text-xl font-bold mb-2">
@@ -161,7 +161,7 @@ export default function RootLayout({
                 </p>
               </div>
 
-              <div className="flex flex-col gap-2 text-sm">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-sm content-start">
                 <Link href="/about">わくたんについて</Link>
                 <Link href="/editorial-policy">編集方針</Link>
                 <Link href="/narai-shindan">習い事診断</Link>

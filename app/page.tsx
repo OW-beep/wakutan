@@ -72,8 +72,8 @@ export default function Home() {
             </div>
 
             {/* 運営者より：タイトルの右横に配置（スマホでは下に積む） */}
-            <aside aria-label="運営者より" className="print-hide lg:w-80 shrink-0 mt-6 lg:mt-0">
-              <div className="rounded-2xl bg-[#12243b] px-5 py-4 text-sm leading-7 text-slate-300 h-full">
+            <aside aria-label="運営者より" className="print-hide lg:w-80 shrink-0 mt-6 lg:mt-0 lg:self-start">
+              <div className="rounded-2xl bg-[#12243b] px-5 py-4 text-sm leading-7 text-slate-300">
                 <p className="font-bold text-slate-100 mb-1">運営者より</p>
                 <Link href="/about#reason" className="block underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
                   「わくたん」を作った理由
@@ -203,7 +203,7 @@ export default function Home() {
 
       </section>      
 
-      <div className="max-w-3xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6">
         <TodayEncouragement />
       </div>
 
