@@ -1,7 +1,8 @@
 /**
  * ゲームモード用クイズ生成（4〜6歳向け）。
  * 1ラウンド = 10問。ジャンルが偏らないよう、種類をシャッフルして出す。
- * すべて3択で、大きなボタンでタップして答える形式。
+ * すべて3択（なかまはずれのみ4択）で、大きなボタンでタップして答える形式。
+ * 各問題には key があり、「今日出た問題」を記録して同じ日にかぶらないようにする。
  */
 
 export interface GameQuestion {
@@ -14,6 +15,8 @@ export interface GameQuestion {
   answer: string;
   /** ジャンル名（結果表示用） */
   genre: string;
+  /** 問題の同一判定キー（その日のかぶり防止用） */
+  key: string;
 }
 
 function rand(min: number, max: number): number {
@@ -54,6 +57,7 @@ function qCount(): GameQuestion {
     choices: numberChoices(n),
     answer: String(n),
     genre: "かず",
+    key: `count:${emoji}:${n}`,
   };
 }
 
@@ -66,6 +70,7 @@ function qAdd(): GameQuestion {
     choices: numberChoices(a + b),
     answer: String(a + b),
     genre: "たしざん",
+    key: `add:${a}:${b}`,
   };
 }
 
@@ -78,20 +83,114 @@ function qSub(): GameQuestion {
     choices: numberChoices(a - b),
     answer: String(a - b),
     genre: "ひきざん",
+    key: `sub:${a}:${b}`,
   };
 }
 
+/** 3つの数から、いちばん大きい／小さいものを当てる（3択なので「どれ？」と聞く） */
 function qBigger(): GameQuestion {
-  const a = rand(1, 19);
-  let b = rand(1, 19);
-  if (b === a) b = a + 1;
-  const bigger = Math.max(a, b);
+  const nums = new Set<number>();
+  while (nums.size < 3) nums.add(rand(2, 30));
+  const arr = [...nums];
+  const askMax = Math.random() < 0.5;
+  const answer = askMax ? Math.max(...arr) : Math.min(...arr);
   return {
-    text: `おおきいのは どっち？`,
+    text: askMax ? "いちばん おおきいのは どれ？" : "いちばん ちいさいのは どれ？",
     visual: null,
-    choices: shuffle([String(a), String(b), String(bigger + rand(2, 5))]),
-    answer: String(bigger),
+    choices: shuffle(arr).map(String),
+    answer: String(answer),
     genre: "くらべっこ",
+    key: `cmp:${[...arr].sort((x, y) => x - y).join("-")}:${askMax ? "max" : "min"}`,
+  };
+}
+
+const BLOCK_COLORS = ["🟥", "🟦", "🟨", "🟩"];
+
+/** 積み木を段に積んで、全部の数を数える */
+function qBlocks(): GameQuestion {
+  const rowCount = rand(2, 3);
+  const rows: number[] = [];
+  let w = rand(3, 4);
+  for (let r = 0; r < rowCount; r++) {
+    rows.push(w); // rows[0] が いちばん下の段
+    w = Math.max(1, w - rand(1, 2));
+  }
+  const total = rows.reduce((s, n) => s + n, 0);
+  const visual = [...rows]
+    .reverse()
+    .map((n) => Array.from({ length: n }, () => pick(BLOCK_COLORS)).join(""))
+    .join("\n");
+  return {
+    text: "つみきは ぜんぶで なんこ？",
+    visual,
+    choices: numberChoices(total),
+    answer: String(total),
+    genre: "つみき",
+    key: `blocks:${rows.join("-")}`,
+  };
+}
+
+const CLOCK_EMOJIS = [
+  "🕛", // 12じ
+  "🕐", // 1じ
+  "🕑",
+  "🕒",
+  "🕓",
+  "🕔",
+  "🕕",
+  "🕖",
+  "🕗",
+  "🕘",
+  "🕙",
+  "🕚", // 11じ
+];
+
+/** 時計の絵を見て「なんじ？」に答える */
+function qClock(): GameQuestion {
+  const hour = rand(1, 12);
+  const others = new Set<number>();
+  while (others.size < 2) {
+    const cand = ((hour - 1 + pick([-2, -1, 1, 2]) + 12) % 12) + 1;
+    if (cand !== hour) others.add(cand);
+  }
+  return {
+    text: "いま なんじ？",
+    visual: CLOCK_EMOJIS[hour % 12],
+    choices: shuffle([hour, ...others]).map((h) => `${h}じ`),
+    answer: `${hour}じ`,
+    genre: "とけい",
+    key: `clock:${hour}`,
+  };
+}
+
+const FLAGS: { flag: string; country: string }[] = [
+  { flag: "🇯🇵", country: "にっぽん" },
+  { flag: "🇺🇸", country: "アメリカ" },
+  { flag: "🇬🇧", country: "イギリス" },
+  { flag: "🇫🇷", country: "フランス" },
+  { flag: "🇩🇪", country: "ドイツ" },
+  { flag: "🇮🇹", country: "イタリア" },
+  { flag: "🇨🇦", country: "カナダ" },
+  { flag: "🇦🇺", country: "オーストラリア" },
+  { flag: "🇧🇷", country: "ブラジル" },
+  { flag: "🇰🇷", country: "かんこく" },
+  { flag: "🇨🇳", country: "ちゅうごく" },
+  { flag: "🇮🇳", country: "インド" },
+  { flag: "🇪🇸", country: "スペイン" },
+  { flag: "🇷🇺", country: "ロシア" },
+];
+
+/** 国旗の絵を見て、どこの国かを当てる */
+function qFlag(): GameQuestion {
+  const f = pick(FLAGS);
+  const others = shuffle(FLAGS.filter((x) => x.country !== f.country)).slice(0, 2);
+  return {
+    text: "これは どこの くにの はた？",
+    visual: f.flag,
+    choices: shuffle([f.country, ...others.map((o) => o.country)]),
+    answer: f.country,
+    genre: "こっき",
+    key: `flag:${f.country}`,
   };
 }
 
@@ -117,6 +216,7 @@ function qHiragana(): GameQuestion {
     choices: shuffle([w.first, ...others.map((o) => o.first)]),
     answer: w.first,
     genre: "もじ",
+    key: `hira:${w.word}`,
   };
 }
 
@@ -136,6 +236,7 @@ function qOdd(): GameQuestion {
     choices: shuffle(s.items),
     answer: s.odd,
     genre: "なかまはずれ",
+    key: `odd:${s.label}`,
   };
 }
 
@@ -150,6 +251,7 @@ function qPattern(): GameQuestion {
     choices: shuffle([b, a, pick(COUNTABLES.filter((x) => x !== a && x !== b))]),
     answer: b,
     genre: "パターン",
+    key: `pattern:${a}:${b}`,
   };
 }
 
@@ -161,19 +263,44 @@ function qNextNumber(): GameQuestion {
     choices: numberChoices(start + 1),
     answer: String(start + 1),
     genre: "かず",
+    key: `next:${start}`,
   };
 }
 
-const GENERATORS = [qCount, qAdd, qSub, qBigger, qHiragana, qOdd, qPattern, qNextNumber];
+const GENERATORS = [
+  qCount,
+  qAdd,
+  qSub,
+  qBigger,
+  qBlocks,
+  qClock,
+  qFlag,
+  qHiragana,
+  qOdd,
+  qPattern,
+  qNextNumber,
+];
 
-/** 1ラウンド分（10問）を生成する。同じジャンルが続きすぎないようにする */
-export function generateRound(): GameQuestion[] {
+/**
+ * 1ラウンド分（10問）を生成する。
+ * ジャンルをシャッフルして順に出すので、1ラウンドはほぼ全ジャンルが1回ずつになる。
+ * avoidKeys（今日すでに出た問題）があれば、同じ問題を避けて生成する
+ * （候補が尽きたジャンルでは、くり返しを許す）。
+ */
+export function generateRound(avoidKeys?: Set<string>): GameQuestion[] {
+  const used = new Set<string>(avoidKeys ?? []);
   const gens = shuffle([...GENERATORS]);
   const questions: GameQuestion[] = [];
-  let i = 0;
+  let gi = 0;
   while (questions.length < 10) {
-    questions.push(gens[i % gens.length]());
-    i++;
+    const gen = gens[gi % gens.length];
+    gi++;
+    let q = gen();
+    for (let t = 0; t < 10 && used.has(q.key); t++) {
+      q = gen();
+    }
+    used.add(q.key);
+    questions.push(q);
   }
   return questions;
 }
