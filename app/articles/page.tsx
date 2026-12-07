@@ -174,14 +174,20 @@ const learningArticles = [
   {
     href: "/blog/smile-zemi-youji",
     emoji: "🎒",
-    title: "スマイルゼミ幼児コースとは？料金・内容と紙ドリルとの使い分け",
+    title: "紙ドリルが続かない年長さんへ。入学準備とタブレット学習の使い分け",
     desc: "タブレット通信教育の内容と料金を公式情報で紹介（PR）",
   },
   {
     href: "/blog/yondemy",
     emoji: "📚",
-    title: "ヨンデミーとは？料金・何歳からかを公式情報で紹介",
+    title: "子どもが同じ本ばかり読む…本選びを手伝う仕組み",
     desc: "読書にハマるオンライン習い事の料金と無料体験（PR）",
+  },
+  {
+    href: "/blog/bookhome",
+    emoji: "📖",
+    title: "ブックホームとは？家族の本棚アプリを紹介",
+    desc: "姉妹サイトの本棚アプリを、実際の画面とあわせて紹介",
   },
   {
     href: "/blog/almost-can-do",
@@ -279,7 +285,7 @@ const parentArticles = [
   {
     href: "/blog/berpy-baby-toys",
     emoji: "👶",
-    title: "Berpy（バーピー）とは？シリコンの歯固めと出産祝い",
+    title: "歯固め・ベビーおもちゃの選び方と出産祝い",
     desc: "下の子へのベビーおもちゃ選びを公式情報で紹介（PR）",
   },
   {

@@ -274,7 +274,7 @@ export default async function Page() {
           <p className="leading-7">
             下の子が歯固めを使う時期になったら、食品グレードシリコンのベビーグッズブランド「Berpy（バーピー）」も候補のひとつです。対象月齢や出産祝いのポイントは、
             <Link href="/blog/berpy-baby-toys" className="text-orange-600 font-bold hover:underline">
-              Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方
+              歯固め・ベビーおもちゃの選び方。素材の見方と出産祝いのポイント
             </Link>
             の記事で紹介しています。
           </p>

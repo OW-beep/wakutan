@@ -156,7 +156,7 @@ export default async function Page() {
           <p className="leading-7">
             読み聞かせで本に親しんだあと、一人で文字を読めるようになってきたら、次の段階は「自分で本を選んで読む」習慣づくりです。読書に特化したオンライン習い事「ヨンデミー」の料金や対象年齢は、
             <Link href="/blog/yondemy" className="text-orange-600 font-bold hover:underline">
-              ヨンデミーとは？料金・何歳からかを公式情報で紹介
+              子どもが同じ本ばかり読む…本選びを手伝う仕組み
             </Link>
             の記事でまとめています（PRを含みます）。
           </p>

@@ -12,9 +12,9 @@ import BerpyProductLink from "@/app/components/BerpyProductLink";
 import { IN_ARTICLE_AD_SLOT} from "@/app/data/adSlots";
 
 export const metadata = {
-title: "Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方と出産祝いのポイント",
+title: "歯固め・ベビーおもちゃの選び方。素材の見方と、出産祝いで外さないポイント",
 description:
-"ベビーグッズブランドBerpy（バーピー）のシリコン歯固め「かみかみチキン」など、ベビーおもちゃの特徴と対象月齢を公式ストアの情報をもとに紹介。下の子へのおもちゃ選びや出産祝いのポイントもまとめました。",
+"歯固めやベビーおもちゃは、素材と形で選ぶのがコツです。食品グレードシリコンの歯固めを例に、対象月齢や選び方、出産祝いで外さないポイントを公式情報をもとにまとめました。",
 alternates: {
 canonical: "/blog/berpy-baby-toys",
 },
@@ -31,8 +31,8 @@ export default function Page() {
 return (
 <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-white p-6">
 <ArticleSchema
-title="Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方と出産祝いのポイント｜わくたん"
-description="ベビーグッズブランドBerpy（バーピー）のシリコン歯固め「かみかみチキン」など、ベビーおもちゃの特徴と対象月齢を公式ストアの情報をもとに紹介。下の子へのおもちゃ選びや出産祝いのポイントもまとめました。"
+title="歯固め・ベビーおもちゃの選び方。素材の見方と、出産祝いで外さないポイント｜わくたん"
+description="歯固めやベビーおもちゃは、素材と形で選ぶのがコツです。食品グレードシリコンの歯固めを例に、対象月齢や選び方、出産祝いで外さないポイントを公式情報をもとにまとめました。"
 slug="berpy-baby-toys"
 datePublished="2026-12-06"
 dateModified="2026-12-06"
@@ -43,11 +43,11 @@ dateModified="2026-12-06"
 <div className="text-5xl mb-3">👶</div>
 
 <h1 className="text-4xl font-extrabold text-orange-700 mb-3">
-Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方と出産祝いのポイント
+歯固め・ベビーおもちゃの選び方。素材の見方と、出産祝いで外さないポイント
 </h1>
 
 <p className="text-lg text-gray-700">
-下の子（赤ちゃん）のおもちゃ選びに。食品グレードシリコンのベビーグッズを、公式ストアの情報をもとに紹介します
+下の子（赤ちゃん）のおもちゃ選びに。口に入れるものだからこそ、素材と形の見方を公式情報をもとに整理します
 </p>
 </div>
 
@@ -59,12 +59,11 @@ Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃ
 <ArticleByline dateModified="2026-12-06" />
 
 <ArticleSummary
-worry="下の子が生まれて、赤ちゃんのおもちゃを選び直しています。Berpy（バーピー）というブランドが気になるけれど、どんな商品があるのか分かりません。"
-answer="Berpyは、食品グレードのシリコンを使った歯固めなどのベビーグッズブランドです。代表商品「かみかみチキン」は生後3か月頃から使える歯固めで、手にはめる形で落としにくいのが特徴。出産祝いのギフトにも選ばれています。"
+worry="下の子が生まれて、赤ちゃんのおもちゃを選び直しています。何を基準に選べばいいのか、素材の違いもよく分かりません。"
+answer="選び方の軸は「口に入れても安全な素材か」「落としにくい形か」「洗いやすいか」の3つです。食品グレードのシリコンを使った歯固め（生後3か月頃から使える、手にはめる形で落としにくいタイプ）を例に、選び方と出産祝いのポイントを整理します。"
 steps={[
-"Berpyがどんなブランドかを知る",
-"代表的なシリコンおもちゃと対象月齢を確認する",
 "赤ちゃんのおもちゃ選びで大切なポイントを知る",
+"シリコンの歯固めの例と対象月齢を確認する",
 "出産祝いに選ぶときの注意点を確認する",
 ]}
 />
@@ -355,7 +354,7 @@ desc: "知育玩具とドリルの使い分け。",
 <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
 <FavoriteButton
 href="/blog/berpy-baby-toys"
-title="Berpy（バーピー）とは？シリコンの歯固め・ベビーおもちゃの選び方と出産祝いのポイント"
+title="歯固め・ベビーおもちゃの選び方。素材の見方と、出産祝いで外さないポイント"
 />
 <RelatedArticles currentSlug="berpy-baby-toys" />
 </article>

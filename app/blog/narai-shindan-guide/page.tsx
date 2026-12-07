@@ -243,7 +243,7 @@ export default async function Page() {
           <p className="leading-7">
             習い事の候補には、「読書」そのものを習慣にするオンライン習い事もあります。読書にハマるオンライン習い事「ヨンデミー」の料金・対象年齢・無料体験の条件は、
             <Link href="/blog/yondemy" className="text-orange-600 font-bold hover:underline">
-              ヨンデミーとは？料金・何歳からかを公式情報で紹介
+              子どもが同じ本ばかり読む…本選びを手伝う仕組み
             </Link>
             の記事でまとめています（PRを含みます）。
           </p>

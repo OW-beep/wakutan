@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import TodayEncouragement from "@/app/components/TodayEncouragement";
-import A8CampaignBanner from "@/app/components/A8CampaignBanner";
 import { getLatestArticles } from "@/app/data/blogMeta";
 
 export const metadata: Metadata = {
@@ -22,75 +21,76 @@ export default function Home() {
   return (
     <main>
 
-      {/* ヒーロー */}
+      {/* ヒーロー（右横に「運営者より」を統合し、縦のスクロールを減らす） */}
       <section className="max-w-6xl mx-auto px-6 py-6">
 
         <div className="relative bg-gradient-to-r from-yellow-100 to-orange-100 rounded-3xl px-8 py-6 shadow-lg overflow-hidden">
 
-          <span className="wt-sparkle absolute top-4 right-8 text-2xl select-none" aria-hidden="true">✨</span>
-          <span className="wt-sparkle absolute top-14 right-20 text-lg select-none" aria-hidden="true">⭐</span>
-          <span className="wt-sparkle absolute bottom-4 right-10 text-xl select-none" aria-hidden="true">✨</span>
+          <span className="wt-sparkle absolute top-4 left-[46%] text-2xl select-none" aria-hidden="true">✨</span>
+          <span className="wt-sparkle absolute bottom-4 left-[38%] text-lg select-none" aria-hidden="true">⭐</span>
 
-          <div className="flex items-center gap-4 mb-3">
-            <div className="wt-float wt-icon-badge bg-white w-12 h-12 text-2xl shadow-md shrink-0">
-              🌈
-            </div>
+          <div className="relative lg:flex lg:gap-8">
+            <div className="lg:flex-1">
+              <div className="flex items-center gap-4 mb-3">
+                <div className="wt-float wt-icon-badge bg-white w-12 h-12 text-2xl shadow-md shrink-0">
+                  🌈
+                </div>
 
-            <div>
-              <h1 className="text-3xl font-extrabold text-orange-700 leading-tight">
-                わくたん
-              </h1>
-              <p className="text-base text-orange-800">
-                ～わくわくたんけんたい👷～
+                <div>
+                  <h1 className="text-3xl font-extrabold text-orange-700 leading-tight">
+                    わくたん
+                  </h1>
+                  <p className="text-base text-orange-800">
+                    ～わくわくたんけんたい👷～
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xl font-bold leading-snug mb-2">
+                4〜6歳の「考える力」を育てる無料知育ドリル
               </p>
+
+              <p className="text-base leading-7">
+                算数・論理・パターン認識・ひらがなを毎日10問、印刷して楽しく学べます。
+                年齢別・カテゴリ別に幅広いジャンルのオリジナル問題を無料で公開しています。
+              </p>
+
+              <div className="flex flex-wrap gap-3 mt-4 print-hide">
+                <a
+                  href="#today-drill"
+                  className="bg-orange-500 text-white px-5 py-2.5 rounded-xl font-bold shadow hover:opacity-90 transition wt-btn-pop"
+                >
+                  ▶ 今日のドリルを見る
+                </a>
+                <a
+                  href="#new-articles"
+                  className="bg-white text-orange-700 px-5 py-2.5 rounded-xl font-bold shadow hover:bg-orange-50 transition"
+                >
+                  🆕 新着記事を読む
+                </a>
+              </div>
             </div>
-          </div>
 
-          <p className="text-xl font-bold leading-snug mb-2">
-            4〜6歳の「考える力」を育てる無料知育ドリル
-          </p>
-
-          <p className="text-base leading-7">
-            算数・論理・パターン認識・ひらがなを毎日10問、印刷して楽しく学べます。
-            年齢別・カテゴリ別に幅広いジャンルのオリジナル問題を無料で公開しています。
-          </p>
-
-          <div className="flex flex-wrap gap-3 mt-4 print-hide">
-            <a
-              href="#today-drill"
-              className="bg-orange-500 text-white px-5 py-2.5 rounded-xl font-bold shadow hover:opacity-90 transition wt-btn-pop"
-            >
-              ▶ 今日のドリルを見る
-            </a>
-            <a
-              href="#new-articles"
-              className="bg-white text-orange-700 px-5 py-2.5 rounded-xl font-bold shadow hover:bg-orange-50 transition"
-            >
-              🆕 新着記事を読む
-            </a>
+            {/* 運営者より：タイトルの右横に配置（スマホでは下に積む） */}
+            <aside aria-label="運営者より" className="print-hide lg:w-80 shrink-0 mt-6 lg:mt-0">
+              <div className="rounded-2xl bg-[#12243b] px-5 py-4 text-sm leading-7 text-slate-300 h-full">
+                <p className="font-bold text-slate-100 mb-1">運営者より</p>
+                <Link href="/about#reason" className="block underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
+                  「わくたん」を作った理由
+                </Link>
+                <Link href="/about#operator" className="block underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
+                  運営者情報
+                </Link>
+                <Link href="/blog/how-4year-learn" className="block underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
+                  4歳の勉強はどこまで？わが家の場面から
+                </Link>
+              </div>
+            </aside>
           </div>
 
         </div>
 
       </section>
-
-      {/* 運営者より：ヒーロー直下に、運営者の情報への入口を置く */}
-      <aside aria-label="運営者より" className="print-hide max-w-6xl mx-auto px-6 pt-4">
-        <p className="rounded-2xl bg-[#12243b] px-5 py-3 text-sm leading-7 text-slate-300">
-          <span className="font-bold text-slate-100">運営者より：</span>{" "}
-          <Link href="/about#reason" className="inline-block whitespace-nowrap underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
-            「わくたん」を作った理由
-          </Link>
-          {" ・ "}
-          <Link href="/about#operator" className="inline-block whitespace-nowrap underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
-            運営者情報
-          </Link>
-          {" ・ "}
-          <Link href="/blog/how-4year-learn" className="underline underline-offset-4 decoration-slate-400 hover:text-white hover:decoration-white">
-            4歳の勉強はどこまで？わが家の場面から
-          </Link>
-        </p>
-      </aside>
 
       {/* ゲームモードへの入口 */}
       <section className="max-w-6xl mx-auto px-6 mb-10 print-hide">
@@ -365,7 +365,7 @@ export default function Home() {
             className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
           >
             <h3 className="font-bold text-lg mb-2">
-              📚 ヨンデミーとは？料金・何歳からかを公式情報で紹介
+              📚 子どもが同じ本ばかり読む…本選びを手伝う仕組み
             </h3>
             <p className="text-gray-600 text-sm">
               読書にハマるオンライン習い事「ヨンデミー」の料金・対象年齢・
@@ -378,7 +378,7 @@ export default function Home() {
             className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
           >
             <h3 className="font-bold text-lg mb-2">
-              🎒 スマイルゼミ幼児コースとは？料金・内容と、紙ドリルとの使い分け
+              🎒 紙ドリルが続かない年長さんへ。入学準備とタブレット学習の使い分け
             </h3>
             <p className="text-gray-600 text-sm">
               タブレット教材の料金と内容、紙ドリルとの使い分け、
@@ -525,7 +525,7 @@ export default function Home() {
       </section>
 
       {/* 人気のドリルカテゴリ */}
-      <section className="max-w-4xl mx-auto px-6 mb-14">
+      <section className="max-w-6xl mx-auto px-6 mb-14">
 
         <h2 className="text-3xl font-bold mb-6">
           📚 人気のドリルカテゴリ
@@ -536,7 +536,7 @@ export default function Home() {
           学びたい内容から選んで、対象の年齢をタップしてください。
         </p>
 
-        <div className="space-y-3">
+        <div className="grid md:grid-cols-2 gap-3">
           {[
             { emoji: "🔢", title: "算数ドリル", desc: "数を数える・たし算/ひきざんの基礎を学ぼう", key: "sansu", ages: [4, 5, 6] },
             { emoji: "🧠", title: "論理問題", desc: "きまりを見つけて考える力を育てよう", key: "ronri", ages: [4, 5, 6] },
@@ -604,7 +604,7 @@ export default function Home() {
       </section>      
 
       {/* わくたんとは？ */}
-      <section className="max-w-4xl mx-auto px-6 mb-14">
+      <section className="max-w-6xl mx-auto px-6 mb-14">
 
         <div className="bg-white rounded-3xl shadow p-8">
 
@@ -666,7 +666,7 @@ export default function Home() {
       </section>
 
       {/* 保護者の方へ */}
-      <section className="max-w-4xl mx-auto px-6 mb-14">
+      <section className="max-w-6xl mx-auto px-6 mb-14">
 
         <div className="bg-white rounded-3xl shadow p-8 border-t-4 border-blue-300">
 
@@ -729,7 +729,7 @@ export default function Home() {
       </section>
 
       {/* 身につく力 */}
-      <section className="max-w-4xl mx-auto px-6 mb-14">
+      <section className="max-w-6xl mx-auto px-6 mb-14">
 
         <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl shadow p-8">
 
@@ -737,7 +737,7 @@ export default function Home() {
             🚀 わくたんで身につく力
           </h2>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
             <div className="bg-white rounded-2xl p-5">
               <h3 className="font-bold text-xl mb-2">
@@ -786,7 +786,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-6 pb-20">
+      <section className="max-w-6xl mx-auto px-6 pb-20">
 
         <div className="bg-white rounded-3xl shadow p-8">
 
@@ -852,49 +852,65 @@ export default function Home() {
 
       </section>
 
-      {/* 広告（A8.net） */}
-      <section className="px-4 pb-14">
-        <div className="mx-auto max-w-md text-center">
-          <p className="text-xs text-gray-400 mb-2">広告</p>
-          <a
-            href="https://px.a8.net/svt/ejp?a8mat=4BGWQB+FUYTRU+2P76+6WUC1"
-            rel="nofollow sponsored"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              width={300}
-              height={250}
-              alt=""
-              src="https://www20.a8.net/svt/bgt?aid=261129395959&wid=006&eno=01&mid=s00000012597001161000&mc=1"
-              className="mx-auto"
-            />
-          </a>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            width={1}
-            height={1}
-            src="https://www17.a8.net/0.gif?a8mat=4BGWQB+FUYTRU+2P76+6WUC1"
-            alt=""
-          />
-        </div>
-      </section>
-
-      {/* 広告（A8.net・Berpy）：下の子向けベビーグッズの紹介記事への導線つき */}
-      <section className="px-4 pb-14">
-        <p className="text-center text-sm text-gray-600 mb-1">
+      {/* 広告（A8.net）：スマイルゼミとBerpyを横並びに（スマホでは縦積み） */}
+      <section className="max-w-6xl mx-auto px-6 pb-14">
+        <p className="text-center text-sm text-gray-600 mb-4">
           下の子（赤ちゃん）がいるご家庭へ：
           <Link
             href="/blog/berpy-baby-toys"
             className="text-orange-600 font-bold underline underline-offset-4 hover:text-orange-700"
           >
-            Berpyの歯固め・ベビーおもちゃの選び方と出産祝いのポイント
+            歯固め・ベビーおもちゃの選び方と出産祝いのポイント
           </Link>
         </p>
-        <A8CampaignBanner
-          href="https://px.a8.net/svt/ejp?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
-          imgSrc="https://www23.a8.net/svt/bgt?aid=261202435454&wid=006&eno=01&mid=s00000027145001003000&mc=1"
-          pixelSrc="https://www13.a8.net/0.gif?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
-        />
+        <div className="flex flex-wrap justify-center items-start gap-6">
+          <div className="text-center">
+            <p className="text-xs text-gray-400 mb-2">広告</p>
+            <a
+              href="https://px.a8.net/svt/ejp?a8mat=4BGWQB+FUYTRU+2P76+6WUC1"
+              rel="nofollow sponsored"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                width={300}
+                height={250}
+                alt=""
+                src="https://www20.a8.net/svt/bgt?aid=261129395959&wid=006&eno=01&mid=s00000012597001161000&mc=1"
+                className="mx-auto"
+              />
+            </a>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              width={1}
+              height={1}
+              src="https://www17.a8.net/0.gif?a8mat=4BGWQB+FUYTRU+2P76+6WUC1"
+              alt=""
+            />
+          </div>
+          <div className="text-center">
+            <p className="text-xs text-gray-400 mb-2">広告</p>
+            <a
+              href="https://px.a8.net/svt/ejp?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
+              rel="nofollow sponsored"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                width={300}
+                height={250}
+                alt=""
+                src="https://www23.a8.net/svt/bgt?aid=261202435454&wid=006&eno=01&mid=s00000027145001003000&mc=1"
+                className="mx-auto"
+              />
+            </a>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              width={1}
+              height={1}
+              src="https://www13.a8.net/0.gif?a8mat=4BIH37+7IAXA2+5TGA+5YZ75"
+              alt=""
+            />
+          </div>
+        </div>
       </section>
 
     </main>
