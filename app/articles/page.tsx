@@ -76,7 +76,7 @@ const ageArticles = [
     href: "/blog/hiragana-worry-5year",
     emoji: "🔤",
     title: "5歳でひらがなが読めない…",
-    desc: "親の不安解消法",
+    desc: "「読めない・書けない」の目安と関わり方",
   },
   {
     href: "/blog/how-6year-learn",
@@ -132,8 +132,8 @@ const learningArticles = [
   {
     href: "/blog/study-habit",
     emoji: "🌱",
-    title: "家庭学習を続けるコツ",
-    desc: "毎日続けるための工夫",
+    title: "家庭学習が続かない原因と対策",
+    desc: "続かない理由と、無理なく続ける工夫",
   },
   {
     href: "/blog/5min-study",
@@ -196,6 +196,12 @@ const learningArticles = [
     desc: "ちょうどいい難易度の選び方",
   },
   {
+    href: "/blog/okane-oshie-kata",
+    emoji: "🪙",
+    title: "お金の教え方・硬貨の理解",
+    desc: "見分けから「10円2枚で20円」までの進め方",
+  },
+  {
     href: "/blog/money-education-age",
     emoji: "💰",
     title: "子どものお金の教育は何歳から？",
@@ -229,10 +235,22 @@ const japaneseArticles = [
     desc: "さかさ文字の見守り方と直し方のコツ",
   },
   {
+    href: "/blog/hiragana-kakenai-5year",
+    emoji: "✏️",
+    title: "5歳・年長でひらがなが書けない",
+    desc: "読めるのに書けない理由と練習の進め方",
+  },
+  {
     href: "/blog/tashizan-itsukara",
     emoji: "➕",
     title: "たし算はいつから？",
     desc: "年長〜入学前の目安と家でできる遊び方",
+  },
+  {
+    href: "/blog/kurisagari-hikizan",
+    emoji: "➖",
+    title: "くりさがりのひきざんの教え方",
+    desc: "10のまとまりで考える手順と、嫌がる子への声かけ",
   },
 ];
 
@@ -252,7 +270,7 @@ const playArticles = [
   {
     href: "/blog/maze-benefits",
     emoji: "🌀",
-    title: "迷路遊びで育つ5つの力",
+    title: "迷路の効果と育つ5つの力",
     desc: "考える力・集中力アップ",
   },
   {
@@ -289,6 +307,12 @@ const parentArticles = [
     desc: "下の子へのベビーおもちゃ選びを公式情報で紹介（PR）",
   },
   {
+    href: "/blog/kodomo-challenge-baby",
+    emoji: "🧸",
+    title: "0歳・1歳の知育、何から始める？",
+    desc: "月齢に合った遊びが届く仕組みを公式情報で紹介（PR）",
+  },
+  {
     href: "/blog/self-time-childcare",
     emoji: "🌷",
     title: "「自分の時間が全然ない」と感じたら",
@@ -303,8 +327,8 @@ const parentArticles = [
   {
     href: "/blog/school-checklist",
     emoji: "🎒",
-    title: "小学校入学準備チェックリスト",
-    desc: "学用品だけじゃない本当に大切な準備",
+    title: "小学校の入学準備チェックリスト",
+    desc: "学用品一覧と本当に大切な準備",
   },
   {
     href: "/blog/nencho-katei-gakushu",
