@@ -60,6 +60,7 @@ export default function Page() {
           { href: "/5/kurisagari", emoji: "🔻", label: "くりさがりひきざん" },
           { href: "/5/okane-keisan", emoji: "💴", label: "おかねの けいさん" },
           { href: "/5/otsuri", emoji: "🛍️", label: "おつりの けいさん" },
+          { href: "/ohanashi", emoji: "🎧", label: "おはなしクイズ" },
         ]}
       />
 
@@ -134,9 +135,9 @@ export default function Page() {
         ]}
         relatedArticles={[
           { href: "/blog/how-5year-learn", emoji: "🚀", title: "5歳の学び方" },
-          { href: "/blog/hiragana-worry-5year", emoji: "🔤", title: "5歳でひらがなが書けない・読めないときの関わり方" },
+          { href: "/blog/hiragana-worry-5year", emoji: "🔤", title: "5歳でひらがなが読めない・書けないときの目安と関わり方" },
           { href: "/blog/school-preparation", emoji: "🎒", title: "小学校入学前に身につけたい力" },
-          { href: "/blog/study-habit", emoji: "🌱", title: "家庭学習を続けるコツ" },
+          { href: "/blog/study-habit", emoji: "🌱", title: "家庭学習が続かない原因と対策" },
           { href: "/blog/5min-study", emoji: "⏰", title: "毎日5分学習の効果" },
         ]}
       />

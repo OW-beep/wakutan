@@ -61,6 +61,7 @@ export default function Page() {
           { href: "/6/kurisagari", emoji: "🔻", label: "くりさがりひきざん" },
           { href: "/6/okane-keisan", emoji: "💴", label: "おかねの けいさん" },
           { href: "/6/otsuri", emoji: "🛍️", label: "おつりの けいさん" },
+          { href: "/ohanashi", emoji: "🎧", label: "おはなしクイズ" },
         ]}
       />
 
@@ -136,8 +137,8 @@ export default function Page() {
         relatedArticles={[
           { href: "/blog/how-6year-learn", emoji: "🎓", title: "6歳（年長）の勉強・学び方のコツ" },
           { href: "/blog/sansu-weak-6year", emoji: "🔢", title: "6歳で算数が苦手でも大丈夫！" },
-          { href: "/blog/school-checklist", emoji: "🎒", title: "小学校入学準備チェックリスト" },
-          { href: "/blog/study-habit", emoji: "🌱", title: "家庭学習を続けるコツ" },
+          { href: "/blog/school-checklist", emoji: "🎒", title: "小学校の入学準備チェックリスト" },
+          { href: "/blog/study-habit", emoji: "🌱", title: "家庭学習が続かない原因と対策" },
           { href: "/blog/print-learning", emoji: "📚", title: "プリント学習のメリット" },
         ]}
       />

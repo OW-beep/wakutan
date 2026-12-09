@@ -166,6 +166,7 @@ export default function RootLayout({
                 <Link href="/editorial-policy">編集方針</Link>
                 <Link href="/narai-shindan">習い事診断</Link>
                 <Link href="/articles">記事一覧</Link>
+                <Link href="/ohanashi">お話クイズ</Link>
                 <Link href="/favorites">お気に入り</Link>
                 <Link href="/review">ふくしゅうリスト</Link>
                 <Link href="/search">サイト内検索</Link>

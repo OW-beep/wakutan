@@ -552,7 +552,7 @@ export default function Home() {
         </h2>
 
         <p className="text-gray-600 mb-6">
-          算数・論理・パターン認識・ひらがな・仲間分けなど、
+          算数・論理・パターン認識・ひらがな・仲間分け・お話の聞き取りなど、
           学びたい内容から選んで、対象の年齢をタップしてください。
         </p>
 
@@ -619,9 +619,29 @@ export default function Home() {
             </div>
 
           ))}
+
+          <Link href="/ohanashi" className="block">
+            <div className="flex flex-wrap items-center gap-4 bg-white rounded-2xl shadow p-4 hover:shadow-lg transition">
+              <div className="wt-icon-badge bg-gradient-to-br from-teal-100 to-emerald-100 w-12 h-12 text-2xl shrink-0">🎧</div>
+
+              <div className="flex-1 min-w-[180px]">
+                <h3 className="font-bold text-lg">お話クイズ</h3>
+                <p className="text-gray-600 text-sm">短いお話を音声で聞いて、内容を答える聞き取りクイズ</p>
+              </div>
+
+              <div className="flex gap-2 shrink-0">
+                <span className="px-3 py-2 rounded-full bg-teal-50 text-teal-700 font-bold text-sm">
+                  4〜6歳
+                </span>
+                <span className="px-3 py-2 rounded-full bg-orange-50 text-orange-700 font-bold text-sm">
+                  ▶ きく
+                </span>
+              </div>
+            </div>
+          </Link>
         </div>
 
-      </section>      
+      </section>
 
       {/* わくたんとは？ */}
       <section className="max-w-6xl mx-auto px-6 mb-14">
