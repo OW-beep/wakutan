@@ -229,6 +229,12 @@ const japaneseArticles = [
     desc: "数字学習の進め方",
   },
   {
+    href: "/blog/suuji-gainen-itsukara",
+    emoji: "🧮",
+    title: "数字の概念は何歳から？",
+    desc: "数と量が結びつくまでの育ち方と家でできる遊び",
+  },
+  {
     href: "/blog/hiragana-kagami-moji",
     emoji: "🪞",
     title: "ひらがなの鏡文字はいつまで？",
@@ -251,6 +257,12 @@ const japaneseArticles = [
     emoji: "➖",
     title: "くりさがりのひきざんの教え方",
     desc: "10のまとまりで考える手順と、嫌がる子への声かけ",
+  },
+  {
+    href: "/blog/kuriagari-tashizan",
+    emoji: "➕",
+    title: "くりあがりのたしざんの教え方",
+    desc: "10のまとまりで考える手順と、つまずく子への声かけ",
   },
 ];
 

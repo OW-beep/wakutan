@@ -5,9 +5,9 @@ import TodayEncouragement from "@/app/components/TodayEncouragement";
 import { getLatestArticles } from "@/app/data/blogMeta";
 
 export const metadata: Metadata = {
-  title: "4歳〜6歳向け無料知育ドリル",
+  title: "4歳〜6歳向け無料の幼児ドリル｜毎日10問・印刷OK",
   description:
-    "4歳〜6歳向け無料知育ドリル。毎日10問・印刷OK。算数・論理・ひらがな・パターン認識を楽しく学べます。",
+    "4歳〜6歳向けの無料幼児ドリル。毎日10問・印刷OK。算数・論理・ひらがな・パターン認識を楽しく学べます。",
 
   alternates: {
     canonical: "/",
@@ -107,6 +107,26 @@ export default function Home() {
                 </p>
               </div>
               <div className="ml-auto text-orange-700 font-extrabold text-lg shrink-0">▶ あそぶ</div>
+            </div>
+          </div>
+        </Link>
+      </section>
+
+      {/* お話を聞いて答えるクイズへの入口 */}
+      <section className="max-w-6xl mx-auto px-6 mb-10 print-hide">
+        <Link href="/ohanashi">
+          <div className="bg-gradient-to-r from-teal-100 to-emerald-200 rounded-3xl px-8 py-6 shadow-lg hover:shadow-xl transition">
+            <div className="flex items-center gap-4">
+              <div className="text-5xl shrink-0">🎧</div>
+              <div>
+                <h2 className="text-2xl font-extrabold text-teal-800 leading-tight">
+                  新登場！おはなし聞き取りクイズ
+                </h2>
+                <p className="text-base text-teal-900 mt-1">
+                  短いお話を音声で聞いて、内容を答えるクイズ。聞く力と覚える力を育てます・無料
+                </p>
+              </div>
+              <div className="ml-auto text-teal-700 font-extrabold text-lg shrink-0">▶ きく</div>
             </div>
           </div>
         </Link>
@@ -473,7 +493,7 @@ export default function Home() {
             className="bg-white rounded-2xl shadow p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all"
           >
             <h3 className="font-bold text-lg mb-2">
-              🌱 家庭学習を続けるコツ
+              🌱 家庭学習が続かない原因と対策
             </h3>
             <p className="text-gray-600 text-sm">
               「気づけば続かなくなっている」を防ぐための、

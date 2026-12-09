@@ -190,7 +190,9 @@ export default function Page() {
         </ul>
 
         <p className="leading-8 mb-4">
-          算数全体への苦手意識が気になる場合は、
+          なお、くりさがりの対になる、くりあがりのたし算（8＋5など）も、同じ「10のまとまり」で考えることができます。あわせて
+          <Link href="/blog/kuriagari-tashizan" className="text-orange-600 font-bold hover:underline">くりあがりのたしざんの教え方</Link>
+          もご覧ください。算数全体への苦手意識が気になる場合は、
           <Link href="/blog/sansu-weak-6year" className="text-orange-600 font-bold hover:underline">6歳で算数が苦手でも大丈夫！小学校でつまずかない土台の作り方</Link>
           もあわせてご覧ください。
         </p>
@@ -240,6 +242,7 @@ export default function Page() {
             { href: "/print", label: "印刷して使う", desc: "具体物と並べて、机で取り組めます。" },
           ]}
           articles={[
+            { slug: "kuriagari-tashizan", desc: "対になる、くりあがりのたしざんの教え方。" },
             { slug: "tashizan-itsukara", desc: "たし算はいつから？年長〜入学前の目安と遊び方。" },
             { slug: "sansu-weak-6year", desc: "算数が苦手でも大丈夫な、土台の作り方。" },
             { slug: "5year-number-weak", desc: "5歳で数が苦手なとき、家庭でできること。" },

@@ -116,6 +116,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/category/parent",
     "/narai-shindan",
     "/game",
+    "/ohanashi",
     "/search",
 
     "/contact",
@@ -185,6 +186,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/hiragana-kakenai-5year",
     "/blog/tashizan-itsukara",
     "/blog/kurisagari-hikizan",
+    "/blog/kuriagari-tashizan",
+    "/blog/suuji-gainen-itsukara",
     "/blog/kodomo-challenge-baby",
     "/blog/okane-oshie-kata",
     "/blog/almost-can-do",
