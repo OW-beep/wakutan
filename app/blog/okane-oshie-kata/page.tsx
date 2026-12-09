@@ -25,8 +25,8 @@ export default function Page() {
         title="お金の教え方｜硬貨の理解は何歳から？見分けから「10円2枚で20円」までの進め方｜わくたん"
         description="硬貨の理解は何歳から？4〜6歳向けに、硬貨の見分け、金額の数字と量の一致、「10円が2枚で20円」のような同じ金額の組み合わせ、お買い物ごっこでの支払い体験まで、家庭で進めるステップを紹介します。"
         slug="okane-oshie-kata"
-        datePublished="2026-12-11"
-        dateModified="2026-12-11"
+        datePublished="2026-12-09"
+        dateModified="2026-12-09"
       />
 
       <article className="max-w-4xl mx-auto">
@@ -42,7 +42,7 @@ export default function Page() {
           </p>
         </div>
 
-        <ArticleByline dateModified="2026-12-11" />
+        <ArticleByline dateModified="2026-12-09" />
 
         <ArticleSummary
           worry="お金のことは、いつからどう教えればいいのでしょうか。硬貨の種類も金額の組み合わせも、子どもには難しそうで、始め方が分かりません。"
@@ -233,7 +233,7 @@ export default function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年12月11日　/　最終更新日：2026年12月11日
+          公開日：2026年12月9日　/　最終更新日：2026年12月9日
         </div>
 
         <ArticleNextSteps

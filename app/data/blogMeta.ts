@@ -9,9 +9,9 @@ export type BlogMetaEntry = {
 };
 
 export const blogMeta: BlogMetaEntry[] = [
-  { slug: "okane-oshie-kata", date: "2026-12-11", title: "お金の教え方｜硬貨の理解は何歳から？見分けから「10円2枚で20円」までの進め方", category: "かず・さんすう" },
-  { slug: "kodomo-challenge-baby", date: "2026-12-10", title: "0歳・1歳の知育、何から始める？月齢に合った遊びが届く仕組み", category: "保護者向け" },
+  { slug: "okane-oshie-kata", date: "2026-12-09", title: "お金の教え方｜硬貨の理解は何歳から？見分けから「10円2枚で20円」までの進め方", category: "かず・さんすう" },
   { slug: "kurisagari-hikizan", date: "2026-12-09", title: "くりさがりのひきざんの教え方｜10のまとまりで考える手順と、嫌がる子への声かけ", category: "かず・さんすう" },
+  { slug: "kodomo-challenge-baby", date: "2026-12-08", title: "0歳・1歳の知育、何から始める？月齢に合った遊びが届く仕組み", category: "保護者向け" },
   { slug: "hiragana-kakenai-5year", date: "2026-12-07", title: "5歳・年長でひらがなが書けない理由と練習の進め方", category: "ひらがな・文字" },
   { slug: "child-hates-lesson", date: "2026-11-20", title: "習い事を嫌がるときはやめていい？原因の見分け方と試行期間の決め方【4〜6歳】", category: "習い事選び" },
   { slug: "origami-benefits", date: "2026-11-12", title: "折り紙で育つ力｜4歳からの始め方と、最初につまずきやすいこと", category: "遊びで育つ力" },

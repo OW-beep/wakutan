@@ -33,7 +33,7 @@ export default function Page() {
         title="0歳・1歳の知育、何から始める？月齢に合った遊びが届く仕組み｜わくたん"
         description="0歳・1歳の知育は、月齢で発達がどんどん変わるため「何で遊ばせればいいか分からない」が悩みの種です。月齢に合わせて教材が届くベネッセの通信教育〈こどもちゃれんじbaby〉の仕組みと料金を、公式情報と、上の子が実際に受講したわが家の体験をもとにまとめました。"
         slug="kodomo-challenge-baby"
-        datePublished="2026-12-10"
+        datePublished="2026-12-08"
         dateModified="2026-12-08"
       />
 
@@ -644,7 +644,7 @@ export default function Page() {
         </ul>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年12月10日　/　最終更新日：2026年12月8日
+          公開日：2026年12月8日　/　最終更新日：2026年12月8日
         </div>
 
         <A8CampaignBanner href={A8_LINK} imgSrc={A8_IMG} pixelSrc={A8_PIXEL} alt="こどもちゃれんじbaby" />
