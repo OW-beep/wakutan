@@ -49,7 +49,7 @@ export default function Page() {
 
           <div className="print-hide">
           <p className="leading-8">
-            ならんだ つみきの タワーを 見て、ぜんぶで なんこ あるか かぞえる もんだいです。かくれて 見えない つみきは 出てこないので、見えたまま かぞえれば こたえが 出ます。
+            ならんだ つみきの タワーを 見て、ぜんぶで なんこ あるか かぞえる もんだいです。はじめは 1れつの タワーから。なれてきたら 2れつ・3れつで、てまえに かくれている つみきも かぞえる もんだいに なります。
           </p>
 
           <p className="leading-8 mt-3 text-cyan-700 font-bold">

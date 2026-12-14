@@ -26,7 +26,7 @@ title="ひらがなの鏡文字（さかさ文字）はいつまで？見守り�
 description="子どもがひらがなを左右反対に書く「鏡文字」。なぜ起こるのか、いつまで続くことが多いのか、家での見守り方と声かけのコツを、個人差が大きいことを前提にまとめました。"
 slug="hiragana-kagami-moji"
 datePublished="2026-12-06"
-dateModified="2026-12-06"
+dateModified="2026-12-08"
 />
 
 <article className="max-w-4xl mx-auto">
@@ -42,7 +42,7 @@ dateModified="2026-12-06"
 </p>
 </div>
 
-<ArticleByline dateModified="2026-12-06" />
+<ArticleByline dateModified="2026-12-08" />
 
 <ArticleSummary
 worry="子どもがひらがなを左右反対の「鏡文字」で書きます。このまま直らないのではと心配です。"
@@ -182,6 +182,24 @@ className="text-orange-600 font-bold hover:underline"
 わくたんのゲームモード「いきものといっしょ」には、ひらがなを読む「もじ」のクイズもあります。書く練習の合間に、読む側の経験を遊びで増やすのも一つの方法です。
 </p>
 
+<p className="leading-8 mb-4">
+そもそも「読めるのに書けない」「まだ読めない」段階で悩んでいる方は、
+<Link
+href="/blog/hiragana-kakenai-5year"
+className="text-orange-600 font-bold hover:underline"
+>
+5歳・年長でひらがなが書けない理由と練習の進め方
+</Link>
+と
+<Link
+href="/blog/hiragana-worry-5year"
+className="text-orange-600 font-bold hover:underline"
+>
+5歳でひらがなが読めない・書けないときの目安と関わり方
+</Link>
+もあわせてご覧ください。
+</p>
+
 <h2
 id="section-5"
 className="text-2xl font-bold mt-10 mb-4 bg-yellow-100 border-l-8 border-orange-400 p-3 rounded-r-xl"
@@ -267,7 +285,7 @@ className="text-orange-600 font-bold hover:underline"
 </div>
 
 <div className="text-xs text-gray-400 mt-4 text-right">
-公開日：2026年12月6日　/　最終更新日：2026年12月6日
+公開日：2026年12月6日　/　最終更新日：2026年12月8日
 </div>
 
 <ArticleNextSteps

@@ -149,7 +149,7 @@ export default async function Page() {
         </h2>
         <p className="leading-8 mb-4">
           ゴールまでの道を考える迷路は、先の見通しを立てる力を育てます。
-          詳しくは「迷路遊びで育つ5つの力」の記事もご覧ください。
+          詳しくは「迷路の効果とは？4〜6歳で育つ5つの力と選び方」の記事もご覧ください。
         </p>
 
         <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-xl my-6">

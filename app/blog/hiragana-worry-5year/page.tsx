@@ -12,9 +12,9 @@ import { searchRakutenItems } from "@/lib/rakuten";
 import RakutenProducts from "@/app/components/RakutenProducts";
 
 export const metadata = {
-  title: "5歳でひらがなが書けない・読めないときの関わり方",
+  title: "5歳でひらがなが読めない・書けないときの目安と関わり方",
   description:
-    "5歳でひらがなが読めない・書けないと不安なときに、「読めない」と「書けない」を分けて考えるコツと、遊びの中で無理なく文字に触れる方法を紹介します。",
+    "5歳でひらがなが読めない・書けないと不安な方へ。「読めない」と「書けない」を分けて考える目安と、遊びの中で無理なく文字に触れる関わり方を紹介します。「読めるのに書けない」場合の進め方も案内しています。",
   alternates: {
     canonical: "/blog/hiragana-worry-5year",
   },
@@ -26,11 +26,11 @@ export default async function Page() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-white p-6">
       <ArticleSchema
-        title="5歳でひらがなが書けない・読めないときの関わり方"
-        description="5歳でひらがなが読めない・書けないと不安なときに、「読めない」と「書けない」を分けて考えるコツと、遊びの中で無理なく文字に触れる方法を紹介します。"
+        title="5歳でひらがなが読めない・書けないときの目安と関わり方"
+        description="5歳でひらがなが読めない・書けないと不安な方へ。「読めない」と「書けない」を分けて考える目安と、遊びの中で無理なく文字に触れる関わり方を紹介します。「読めるのに書けない」場合の進め方も案内しています。"
         slug="hiragana-worry-5year"
         datePublished="2026-06-01"
-        dateModified="2026-11-07"
+        dateModified="2026-12-08"
       />
 
 
@@ -41,7 +41,7 @@ export default async function Page() {
           <div className="text-5xl mb-3">🔤</div>
 
           <h1 className="text-4xl font-extrabold text-orange-700 mb-3">
-            5歳でひらがなが書けない・読めないときの関わり方
+            5歳でひらがなが読めない・書けないときの目安と関わり方
           </h1>
 
           <p className="text-lg text-gray-700">
@@ -50,7 +50,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-11-07" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="5歳でひらがなが書けない・読めないので、焦っています。"
@@ -69,6 +69,14 @@ export default async function Page() {
         <p className="text-lg leading-8 mb-6">
           しかし、ひらがなの習得スピードには個人差が大きく、5歳で読み書きが完璧である必要はありません。
         </p>
+
+        <div className="bg-orange-50 border border-orange-200 rounded-2xl p-5 my-6">
+          <p className="leading-7">
+            📌 <span className="font-bold">「読めるのに、書けない」</span>が気になる方は、書くことに絞った記事も用意しています。理由と、なぞり書きからの進め方は
+            <Link href="/blog/hiragana-kakenai-5year" className="text-orange-600 font-bold hover:underline">5歳・年長でひらがなが書けない理由と練習の進め方</Link>
+            をご覧ください。この記事では、まず「読めない・書けない」を分けて考える目安を整理します。
+          </p>
+        </div>
 
         <h2 id="section-1" className="text-2xl font-bold mt-10 mb-4 bg-yellow-100 border-l-8 border-orange-400 p-3 rounded-r-xl">
           焦る前に知っておきたいこと
@@ -95,7 +103,9 @@ export default async function Page() {
         </p>
 
         <p className="leading-8 mb-4">
-          <span className="font-bold">5歳でひらがなが書けない場合</span>は、読むことはできても、手先の動き（運筆）がまだ追いついていないケースがよくあります。いきなり文字を書かせるより、線をなぞる・点を結ぶといった運筆の練習から始めると、負担なく進められます。
+          <span className="font-bold">5歳でひらがなが書けない場合</span>は、読むことはできても、手先の動き（運筆）がまだ追いついていないケースがよくあります。いきなり文字を書かせるより、線をなぞる・点を結ぶといった運筆の練習から始めると、負担なく進められます。「書けない」理由と進め方を詳しく知りたい方は、
+          <Link href="/blog/hiragana-kakenai-5year" className="text-orange-600 font-bold hover:underline">5歳・年長でひらがなが書けない理由と練習の進め方</Link>
+          も参考にしてください。
         </p>
 
         <p className="leading-8 mb-4">
@@ -245,12 +255,12 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年6月1日　/　最終更新日：2026年11月7日
+          公開日：2026年6月1日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps
           drills={[{"href": "/5/hiragana", "label": "5歳向けひらがなを見る", "desc": "読みの力を育てる問題を、毎日更新しています。"}, {"href": "/4/hiragana", "label": "4歳向けひらがな", "desc": "もっとやさしい問題に戻りたいときに。"}, {"href": "/print", "label": "印刷して使う", "desc": "今日のドリルを印刷して、机で取り組めます。"}]}
-          articles={[{"slug": "4year-hiragana", "desc": "4歳ではじめてのひらがな。どこから始める？"}, {"slug": "katakana-start", "desc": "カタカナはいつから？一緒に読むところから。"}, {"slug": "when-start-hiragana", "desc": "ひらがなは何歳から？無理なく始めるタイミング。"}, {"slug": "kodomo-hikaku-tebanasu", "desc": "周りの子が気になるときの、3つの視点。"}]}
+          articles={[{"slug": "hiragana-kakenai-5year", "desc": "読めるのに書けない理由と、なぞり書きからの進め方。"}, {"slug": "4year-hiragana", "desc": "4歳ではじめてのひらがな。どこから始める？"}, {"slug": "katakana-start", "desc": "カタカナはいつから？一緒に読むところから。"}, {"slug": "when-start-hiragana", "desc": "ひらがなは何歳から？無理なく始めるタイミング。"}, {"slug": "kodomo-hikaku-tebanasu", "desc": "周りの子が気になるときの、3つの視点。"}]}
         />
 
         <RakutenProducts items={products} />
@@ -279,7 +289,7 @@ export default async function Page() {
         </div>
 
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
-        <FavoriteButton href="/blog/hiragana-worry-5year" title="5歳でひらがなが読めない・書けない…親の不安解消法" />
+        <FavoriteButton href="/blog/hiragana-worry-5year" title="5歳でひらがなが読めない・書けないときの目安と関わり方" />
         <RelatedArticles currentSlug="hiragana-worry-5year" />
 
       </article>

@@ -12,9 +12,9 @@ import { searchRakutenItems } from "@/lib/rakuten";
 import RakutenProducts from "@/app/components/RakutenProducts";
 
 export const metadata = {
-  title: "小学校入学に必要なものは？準備チェックリスト・学用品一覧",
+  title: "小学校の入学準備チェックリスト｜学用品一覧と準備の進め方",
   description:
-    "小学校入学までに必要な学用品の一覧と、生活リズム・学びの土台・心の準備まで、4つの観点で入学準備をチェックできるリストです。",
+    "小学校入学に必要なものは何？学用品一覧に加え、生活リズム・学びの土台・心の準備まで、4つの観点で入学準備をチェックできるリストです。準備を始める時期の目安も紹介します。",
   alternates: {
     canonical: "/blog/school-checklist",
   },
@@ -26,11 +26,11 @@ export default async function Page() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-white p-6">
       <ArticleSchema
-        title="小学校入学に必要なものは？準備チェックリスト・学用品一覧｜わくたん"
-        description="小学校入学に必要なものは何？入学前に確認しておきたい準備を、学用品一覧・生活習慣・学習面の3つの観点からチェックリスト形式で紹介します。"
+        title="小学校の入学準備チェックリスト｜学用品一覧と準備の進め方｜わくたん"
+        description="小学校入学に必要なものは何？学用品一覧に加え、生活リズム・学びの土台・心の準備まで、4つの観点で入学準備をチェックできるリストです。準備を始める時期の目安も紹介します。"
         slug="school-checklist"
         datePublished="2026-06-04"
-        dateModified="2026-10-21"
+        dateModified="2026-12-08"
       />
 
 
@@ -41,7 +41,7 @@ export default async function Page() {
           <div className="text-5xl mb-3">🎒</div>
 
           <h1 className="text-4xl font-extrabold text-orange-700 mb-3">
-            小学校入学に必要なものは？準備チェックリスト・学用品一覧
+            小学校の入学準備チェックリスト｜学用品一覧と準備の進め方
           </h1>
 
           <p className="text-lg text-gray-700">
@@ -50,7 +50,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-10-21" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="入学準備で、何から手をつければいいのか分からず焦ります。"
@@ -101,6 +101,25 @@ export default async function Page() {
         <ul className="list-disc ml-6 space-y-1 text-gray-700 mb-4">
           <li>通学用の服・雨具（傘・レインコート）</li>
           <li>名前シール・お名前スタンプ（持ち物すべてに記名が必要になります）</li>
+        </ul>
+
+        <p className="leading-8 mb-2 font-bold">🏷️ 名前つけが必要なもの</p>
+        <p className="leading-8 mb-4">
+          入学後は、学用品の一つひとつに記名が必要になる学校がほとんどです。算数セットのおはじきや計算カードなど、細かいものまで対象になることがあるため、名前シールやお名前スタンプを用意しておくと作業がぐっと楽になります。
+        </p>
+        <ul className="list-disc ml-6 space-y-1 text-gray-700 mb-4">
+          <li>文房具（鉛筆1本ずつ、消しゴム、下敷きなど）</li>
+          <li>算数セットの中身（おはじき・数え棒・計算カードなど細かいものも）</li>
+          <li>お道具箱の中身（はさみ・のり・クレヨン1本ずつなど）</li>
+          <li>体操服・上履き・給食袋など布もの一式</li>
+        </ul>
+
+        <p className="leading-8 mb-2 font-bold">🔁 消耗品・予備があると安心なもの</p>
+        <ul className="list-disc ml-6 space-y-1 text-gray-700 mb-4">
+          <li>鉛筆・消しゴム（なくしたり小さくなったりしやすい）</li>
+          <li>ハンカチ・ティッシュ（洗い替えも含めて複数枚）</li>
+          <li>マスク・給食用ナフキン（毎日交換する学校が多い）</li>
+          <li>折りたたみ傘や置き傘（学校による）</li>
         </ul>
 
         <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-xl my-6">
@@ -230,6 +249,10 @@ export default async function Page() {
             <p className="leading-7 text-gray-700">A. わが家でも、必要なことがたくさんあるように感じて、焦ることがあります。今すぐ必要なことと、入学までに少しずつ慣れていけばよいことを分けて考えると、気持ちが楽になります。</p>
           </div>
           <div>
+            <p className="font-bold">Q. 学用品は、学校指定のものと自由に買えるものをどう見分ければいいですか？</p>
+            <p className="leading-7 text-gray-700">A. 入学説明会で配られる「入学のしおり」や持ち物リストに、指定の有無が書かれていることがほとんどです。キャラクターの有無や鉛筆の濃さなど、学校ごとに細かい決まりがある場合もあるので、大きな買い物の前に一度確認しておくと安心です。この記事の一覧は全体像をつかむ目安として使い、最終確認は学校の案内で行ってください。</p>
+          </div>
+          <div>
             <p className="font-bold">Q. 勉強面と生活面、どちらを優先すればいいですか？</p>
             <p className="leading-7 text-gray-700">A. わが家では、勉強の準備ばかりに目が向きがちでしたが、持ち物の管理や身支度など、毎日の生活を自分で進める力も大切だと感じています。</p>
           </div>
@@ -260,7 +283,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年6月4日　/　最終更新日：2026年10月21日
+          公開日：2026年6月4日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps
@@ -270,7 +293,7 @@ export default async function Page() {
 
         <RakutenProducts items={products} title="入学準備の学用品を探すときの参考に" />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
-        <FavoriteButton href="/blog/school-checklist" title="小学校入学準備チェックリスト" />
+        <FavoriteButton href="/blog/school-checklist" title="小学校の入学準備チェックリスト｜学用品一覧と準備の進め方" />
         <RelatedArticles currentSlug="school-checklist" />
 
       </article>

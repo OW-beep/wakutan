@@ -29,7 +29,7 @@ return ( <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-orange
         description="4歳の勉強はどこまで進めればいい？遊びを通して学ぶ関わり方、やる気を引き出すコツ、数や論理の練習法、1日の学習時間の目安、よくある質問をまとめました。"
         slug="how-4year-learn"
         datePublished="2026-04-21"
-        dateModified="2026-10-23"
+        dateModified="2026-12-08"
       />
 
 
@@ -55,7 +55,7 @@ return ( <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-orange
 
     </div>
 
-    <ArticleByline dateModified="2026-10-23" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="4歳の勉強は、どこまでやればいいのか、どう教えればいいのか分かりません。"
@@ -424,7 +424,7 @@ return ( <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-orange
         </div>
 
         <div className="bg-gray-50 rounded-2xl p-6 text-sm text-gray-500">
-          <p>公開日：2026年4月21日　/　最終更新日：2026年10月23日</p>
+          <p>公開日：2026年4月21日　/　最終更新日：2026年12月8日</p>
           <p className="mt-1">
             本記事は、わくたん運営者が4歳向けの問題を作りながら日々感じていることをもとにまとめています。
           </p>
@@ -437,7 +437,7 @@ return ( <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-orange
 
         <RakutenProducts items={products} />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
-        <FavoriteButton href="/blog/how-4year-learn" title="4歳の学び方・勉強のコツ" />
+        <FavoriteButton href="/blog/how-4year-learn" title="4歳の勉強はどこまで？教え方とやる気を引き出すコツ" />
         <RelatedArticles currentSlug="how-4year-learn" />
 
       </article>

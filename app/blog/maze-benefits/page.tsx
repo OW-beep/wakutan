@@ -11,9 +11,9 @@ import { searchRakutenItems } from "@/lib/rakuten";
 import RakutenProducts from "@/app/components/RakutenProducts";
 
 export const metadata = {
-  title: "迷路遊びで育つ5つの力",
+  title: "迷路の効果とは？4〜6歳で育つ5つの力と選び方",
   description:
-    "子どもに人気の迷路遊びで育つ5つの力を解説。楽しみながら思考力や集中力を伸ばす迷路遊びの魅力と選び方を紹介します。",
+    "迷路（めいろ）遊びにはどんな効果があるの？先を読む力・集中力・考える力など、4〜6歳で育つ5つの力と、年齢に合った迷路の選び方・始め方を紹介します。",
   alternates: {
     canonical: "/blog/maze-benefits",
   },
@@ -25,11 +25,11 @@ export default async function Page() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-white p-6">
       <ArticleSchema
-        title="迷路遊びで育つ5つの力｜わくたん"
-        description="子どもに人気の迷路遊びで育つ5つの力を解説。楽しみながら思考力や集中力を伸ばす迷路遊びの魅力と選び方を紹介します。"
+        title="迷路の効果とは？4〜6歳で育つ5つの力と選び方｜わくたん"
+        description="迷路（めいろ）遊びにはどんな効果があるの？先を読む力・集中力・考える力など、4〜6歳で育つ5つの力と、年齢に合った迷路の選び方・始め方を紹介します。"
         slug="maze-benefits"
         datePublished="2026-05-11"
-        dateModified="2026-11-03"
+        dateModified="2026-12-08"
       />
 
 
@@ -40,7 +40,7 @@ export default async function Page() {
           <div className="text-5xl mb-3">🌀</div>
 
           <h1 className="text-4xl font-extrabold text-orange-700 mb-3">
-            迷路遊びで育つ5つの力
+            迷路の効果とは？4〜6歳で育つ5つの力と選び方
           </h1>
 
           <p className="text-lg text-gray-700">
@@ -49,7 +49,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-11-03" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="迷路遊びに意味はあるのか、どう関わればいいのか知りたいです。"
@@ -66,7 +66,7 @@ export default async function Page() {
         </p>
 
         <p className="text-lg leading-8 mb-6">
-          この記事では、迷路遊びで育つ5つの力と、年齢に合わせた選び方を紹介します。
+          この記事では、迷路遊びの効果として育つ5つの力と、年齢に合わせた選び方を紹介します。
         </p>
 
         <h2 id="section-1" className="text-2xl font-bold mt-10 mb-4 bg-yellow-100 border-l-8 border-orange-400 p-3 rounded-r-xl">
@@ -234,7 +234,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年5月11日　/　最終更新日：2026年11月3日
+          公開日：2026年5月11日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps
@@ -244,7 +244,7 @@ export default async function Page() {
 
         <RakutenProducts items={products} title="迷路を楽しめるドリル・ブック" />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
-        <FavoriteButton href="/blog/maze-benefits" title="迷路遊びで育つ5つの力" />
+        <FavoriteButton href="/blog/maze-benefits" title="迷路の効果とは？4〜6歳で育つ5つの力と選び方" />
         <RelatedArticles currentSlug="maze-benefits" />
 
       </article>

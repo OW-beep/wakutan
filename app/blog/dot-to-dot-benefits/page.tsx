@@ -11,9 +11,9 @@ import { searchRakutenItems } from "@/lib/rakuten";
 import RakutenProducts from "@/app/components/RakutenProducts";
 
 export const metadata = {
-  title: "点つなぎ遊びの効果｜集中力・数字・運筆力が育つ",
+  title: "点つなぎの効果とは？集中力・数字・運筆力が育つ理由",
   description:
-    "点つなぎ遊びは数字を覚えながら集中力や運筆力を育てられる知育遊びです。4〜6歳向けに効果や、数字が苦手な子への配慮も紹介します。",
+    "点つなぎにはどんな効果があるの？数字の順番を覚える力・集中力・運筆力が育つ理由を解説します。4〜6歳の年齢別の進め方や、数字が苦手な子への配慮も紹介します。",
   alternates: {
     canonical: "/blog/dot-to-dot-benefits",
   },
@@ -25,11 +25,11 @@ export default async function Page() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-white p-6">
       <ArticleSchema
-        title="点つなぎ遊びの効果｜集中力・数字・運筆力が育つ｜わくたん"
-        description="点つなぎ遊びは数字を覚えながら集中力や運筆力を育てられる知育遊びです。4〜6歳向けに効果や、数字が苦手な子への配慮も紹介します。"
+        title="点つなぎの効果とは？集中力・数字・運筆力が育つ理由｜わくたん"
+        description="点つなぎにはどんな効果があるの？数字の順番を覚える力・集中力・運筆力が育つ理由を解説します。4〜6歳の年齢別の進め方や、数字が苦手な子への配慮も紹介します。"
         slug="dot-to-dot-benefits"
         datePublished="2026-04-24"
-        dateModified="2026-10-31"
+        dateModified="2026-12-08"
       />
 
 
@@ -40,7 +40,7 @@ export default async function Page() {
           <div className="text-5xl mb-3">🔢</div>
 
           <h1 className="text-4xl font-extrabold text-orange-700 mb-3">
-            点つなぎ遊びの効果｜集中力・数字・運筆力が育つ
+            点つなぎの効果とは？集中力・数字・運筆力が育つ理由
           </h1>
 
           <p className="text-lg text-gray-700">
@@ -49,7 +49,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-10-31" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="点つなぎは、いつから、どう始めればいいのか知りたいです。"
@@ -226,7 +226,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年4月24日　/　最終更新日：2026年10月31日
+          公開日：2026年4月24日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps
@@ -236,7 +236,7 @@ export default async function Page() {
 
         <RakutenProducts items={products} title="点つなぎのドリル・ブック" />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
-        <FavoriteButton href="/blog/dot-to-dot-benefits" title="点つなぎ遊びの効果｜集中力・数字・運筆力が育つ" />
+        <FavoriteButton href="/blog/dot-to-dot-benefits" title="点つなぎの効果とは？集中力・数字・運筆力が育つ理由" />
         <RelatedArticles currentSlug="dot-to-dot-benefits" />
 
       </article>

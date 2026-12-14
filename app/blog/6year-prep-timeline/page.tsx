@@ -1,3 +1,4 @@
+import Link from "next/link";
 import RelatedArticles from "@/app/components/RelatedArticles";
 import ArticleSchema from "@/app/components/ArticleSchema";
 import ArticleByline from "@/app/components/ArticleByline";
@@ -29,7 +30,7 @@ export default async function Page() {
         description="小学校入学準備を月ごとに整理して解説。いつ・何をすればいいか迷う保護者向けに、無理のないタイムラインを紹介します。"
         slug="6year-prep-timeline"
         datePublished="2026-07-07"
-        dateModified="2026-10-08"
+        dateModified="2026-12-08"
       />
 
 
@@ -49,7 +50,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-10-08" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="入学準備を、いつから、何をすればいいのか分かりません。"
@@ -83,6 +84,9 @@ export default async function Page() {
 
         <p className="leading-8 mb-4">
           ランドセルや文房具など、学用品の準備を始める家庭が増える時期です。名前つけも、余裕を持って少しずつ進めておくと安心です。
+          必要な学用品を一覧で確認したい方は、
+          <Link href="/blog/school-checklist" className="text-orange-600 font-bold hover:underline">小学校の入学準備チェックリスト（学用品一覧）</Link>
+          もあわせてご覧ください。
         </p>
 
         <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-xl my-6">
@@ -234,7 +238,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年7月7日　/　最終更新日：2026年10月8日
+          公開日：2026年7月7日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps

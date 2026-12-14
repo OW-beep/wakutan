@@ -21,8 +21,8 @@ const articles = [
   {
     href: "/blog/study-habit",
     emoji: "🌱",
-    title: "家庭学習を続けるコツ",
-    desc: "毎日続けるための習慣づくり",
+    title: "家庭学習が続かない原因と対策",
+    desc: "続かない理由と、無理なく続ける習慣づくり",
   },
   {
     href: "/blog/5min-study",
@@ -75,7 +75,7 @@ const articles = [
   {
     href: "/blog/maze-benefits",
     emoji: "🌀",
-    title: "迷路遊びで育つ5つの力",
+    title: "迷路の効果と育つ5つの力",
     desc: "集中力・思考力を育てる",
   },
   {
@@ -111,8 +111,8 @@ const articles = [
   {
     href: "/blog/school-checklist",
     emoji: "🎒",
-    title: "小学校入学準備チェックリスト",
-    desc: "学用品だけじゃない本当に大切な準備",
+    title: "小学校の入学準備チェックリスト",
+    desc: "学用品一覧と本当に大切な準備",
   },
   {
     href: "/blog/busy-parent-5min",

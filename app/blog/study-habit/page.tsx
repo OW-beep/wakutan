@@ -11,9 +11,9 @@ import { searchRakutenItems } from "@/lib/rakuten";
 import RakutenProducts from "@/app/components/RakutenProducts";
 
 export const metadata = {
-  title: "家庭学習が続かないときのコツ｜幼児の習慣づけ",
+  title: "家庭学習が続かない原因と対策｜4〜6歳が続く習慣づけのコツ",
   description:
-    "幼児の家庭学習が続かないと悩む保護者向け。無理なく習慣化する方法と、勉強嫌いを防ぐコツを紹介します。",
+    "家庭学習が続かないのはなぜ？4〜6歳の子が無理なく続けられる習慣づけのコツと、続かないときに見直したい原因と対策を紹介します。",
   alternates: {
     canonical: "/blog/study-habit",
   },
@@ -25,11 +25,11 @@ export default async function Page() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-yellow-50 to-white p-6">
       <ArticleSchema
-        title="家庭学習が続かないときのコツ｜幼児の習慣づけ"
-        description="幼児の家庭学習が続かないと悩む保護者向け。無理なく習慣化する方法と、勉強嫌いを防ぐコツを紹介します。"
+        title="家庭学習が続かない原因と対策｜4〜6歳が続く習慣づけのコツ"
+        description="家庭学習が続かないのはなぜ？4〜6歳の子が無理なく続けられる習慣づけのコツと、続かないときに見直したい原因と対策を紹介します。"
         slug="study-habit"
         datePublished="2026-03-20"
-        dateModified="2026-10-28"
+        dateModified="2026-12-08"
       />
 
 
@@ -42,7 +42,7 @@ export default async function Page() {
           </div>
 
           <h1 className="text-4xl font-extrabold text-orange-700 mb-3">
-            家庭学習を続けるコツ
+            家庭学習が続かない原因と対策
           </h1>
 
           <p className="text-lg text-gray-700">
@@ -51,7 +51,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-10-28" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="家庭学習が続きません。習慣にするには、どうすればいいですか？"
@@ -401,7 +401,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年3月20日　/　最終更新日：2026年10月28日
+          公開日：2026年3月20日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps
@@ -411,7 +411,7 @@ export default async function Page() {
 
         <RakutenProducts items={products} title="家庭学習を始めやすいドリル" />
         <AdUnit slot={IN_ARTICLE_AD_SLOT} className="my-8" />
-        <FavoriteButton href="/blog/study-habit" title="家庭学習を続けるコツ" />
+        <FavoriteButton href="/blog/study-habit" title="家庭学習が続かない原因と対策｜4〜6歳が続く習慣づけのコツ" />
         <RelatedArticles currentSlug="study-habit" />
 
       </article>

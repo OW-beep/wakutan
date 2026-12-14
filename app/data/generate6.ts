@@ -1,7 +1,7 @@
 import type { Figure } from "./figureTypes";
 import { generateKaiten, generateKuriagari, generateKurisagari, generateOkaneKeisan, generateOtsuri, generateSentaisho, generateMikata, generateKeiyoushi } from "./figureQuestions";
 import { parseMoney } from "./moneyParser";
-import { CubeShape, totalCubes, describeCubes } from "./cubeShapes";
+import { CubeShape, totalCubes, describeCubes, multiRowCubeShapes } from "./cubeShapes";
 import { DotFigure, dotFiguresSize4, buildDotFigurePool } from "./dotFigures";
 import { generateClockQuestions } from "./clockQuestions";
 import { generateCoinSumQuestions, generateItemSumQuestions, generateChangeQuestions } from "./okaneQuestions";
@@ -621,7 +621,8 @@ export function generate6Questions() {
 
   // ====================
   // つみき（りったいを かぞえる くうかん認知）
-  // 1れつにならんだ タワーだけを使うので、かくれて見えないつみきは出てこない
+  // 初級は1れつ（全部見える）、中級は2れつ、上級は3れつ。
+  // 2れつ以上は、手前にかくれて見えないつみきも数える空間把握の問題にする
   // ====================
   const tsumikiShapes: CubeShape[] = [];
   for (let a = 1; a <= 4; a++) {
@@ -635,12 +636,19 @@ export function generate6Questions() {
     }
   }
 
+  // 中級：2れつ（手前にかくれるつみきも数える）
+  tsumikiShapes.push(...multiRowCubeShapes(2, 3, 5, 20, 60));
+  // 上級：3れつ
+  tsumikiShapes.push(...multiRowCubeShapes(3, 3, 4, 24, 80));
+
   const tsumiki: Question[] = tsumikiShapes.map(shape => ({
     genre: "🧊 つみき",
     question: "つみきは ぜんぶで なんこ？",
     answer: `${totalCubes(shape)}こ`,
     explanation: describeCubes(shape),
     cubes: shape,
+    // 1れつ=初級、2れつ=中級、3れつ=上級（やさしい順に並ぶ）
+    difficulty: shape.length,
   }));
 
   // ====================

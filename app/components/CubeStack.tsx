@@ -29,8 +29,9 @@ function CubeUnit({ x, y }: { x: number; y: number }) {
  * 高さマップ（heights[row][col]）から、立方体をつみあげたイラストを
  * ななめ上から見たイメージ（等角投影）で描く。
  *
- * このサイトの「つみき」問題では、かくれて見えない立方体が出てこないように
- * 高さ・れつ数をおさえているので、見えているままの数を数えれば答えになる。
+ * 1れつの問題は全部見える形、2れつ・3れつの問題は手前のタワーに
+ * かくれて見えない立方体も数える空間把握の問題として描く。
+ * 形の条件（おくのタワーのてっぺんが必ず見える）は cubeShapes.ts 側で担保している。
  */
 export default function CubeStack({ heights }: Props) {
   const cubes: { x: number; y: number; row: number; col: number; layer: number }[] = [];

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import RelatedArticles from "@/app/components/RelatedArticles";
 import ArticleSchema from "@/app/components/ArticleSchema";
 import ArticleByline from "@/app/components/ArticleByline";
@@ -29,7 +30,7 @@ export default async function Page() {
         description="文字を書く前段階として重要な運筆練習について解説。線を引く練習がなぜ文字の上達につながるのか、家庭でできる練習法を紹介します。"
         slug="unpitsu-practice"
         datePublished="2026-04-28"
-        dateModified="2026-10-01"
+        dateModified="2026-12-08"
       />
 
 
@@ -49,7 +50,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-10-01" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="鉛筆の持ち方や筆圧が気になるけれど、どう練習すればいいか分かりません。"
@@ -151,6 +152,9 @@ export default async function Page() {
 
         <p className="leading-8 mb-4">
           線を引く力が育ってきたら、ひらがなの練習に進みましょう。運筆で慣れた「とめ・はね」の感覚が、文字を書くときにも活きてきます。
+          「読めるのに書けない」状態で悩んでいる方は、
+          <Link href="/blog/hiragana-kakenai-5year" className="text-orange-600 font-bold hover:underline">5歳・年長でひらがなが書けない理由と練習の進め方</Link>
+          もあわせてご覧ください。
         </p>
 
         <h2 id="section-7" className="text-2xl font-bold mt-10 mb-4 bg-yellow-100 border-l-8 border-orange-400 p-3 rounded-r-xl">
@@ -203,6 +207,10 @@ export default async function Page() {
             <p className="leading-7 text-gray-700">A. わが家でも、力が弱くて線が薄くなることがありました。まずは、鉛筆を持って、自分で線を描くことに慣れることを優先しています。</p>
           </div>
           <div>
+            <p className="font-bold">Q. 運筆練習は、縦線と横線のどちらから始めるのがいいですか？</p>
+            <p className="leading-7 text-gray-700">A. 一般的には、縦線から始めるのがおすすめです。上から下へ引く縦線は、腕を自然に下ろす動きに沿っているため、多くの子にとって安定しやすい線です。縦線が安定してきたら横線、次に斜めの線や曲線へと広げていくと、無理なくステップアップできます。ただし順番に厳密な決まりがあるわけではないので、お子さんが楽しそうに取り組める線から始めても問題ありません。ひらがなは横画・縦画の組み合わせでできているので、両方に慣れておくことが文字を書く土台になります。</p>
+          </div>
+          <div>
             <p className="font-bold">Q. 運筆の練習には、何を使えばいいですか？</p>
             <p className="leading-7 text-gray-700">A. わが家では、迷路や、点と点を線でつなぐ問題、波線や曲線をなぞるドリルを使っています。迷路は、本人が楽しみながら鉛筆を動かせるので、取り入れやすいです。</p>
           </div>
@@ -233,7 +241,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年4月28日　/　最終更新日：2026年10月1日
+          公開日：2026年4月28日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps

@@ -30,7 +30,7 @@ export default async function Page() {
         description="カタカナを教え始めるタイミングと、ひらがなとの学習の違いについて解説します。無理なく取り入れるためのステップも紹介します。"
         slug="katakana-start"
         datePublished="2026-05-03"
-        dateModified="2026-05-22"
+        dateModified="2026-12-08"
       />
 
 
@@ -50,7 +50,7 @@ export default async function Page() {
 
         </div>
 
-    <ArticleByline dateModified="2026-05-22" />
+    <ArticleByline dateModified="2026-12-08" />
 
     <ArticleSummary
       worry="カタカナは、いつから、どう教えればいいのか分かりません。"
@@ -191,7 +191,7 @@ export default async function Page() {
             ✏️ 言葉に慣れる練習に
           </p>
           <p>
-            <Link href="/5/hiragana" className="text-orange-600 font-bold hover:underline">5歳向けひらがなドリル</Link>や<Link href="/4/hiragana" className="text-orange-600 font-bold hover:underline">4歳向けひらがな</Link>で、言葉の読みに慣れておくと、カタカナにも進みやすくなります。
+            <Link href="/5/hiragana" className="text-orange-600 font-bold hover:underline">5歳向けひらがなドリル</Link>や<Link href="/4/hiragana" className="text-orange-600 font-bold hover:underline">4歳向けひらがな</Link>で、言葉の読みに慣れておくと、カタカナにも進みやすくなります。ひらがな自体が「まだ読めない・書けない」段階で気になる場合は、<Link href="/blog/hiragana-worry-5year" className="text-orange-600 font-bold hover:underline">5歳でひらがなが読めない・書けないときの目安と関わり方</Link>も参考にしてください。
           </p>
         </div>
 
@@ -239,7 +239,7 @@ export default async function Page() {
         </div>
 
         <div className="text-xs text-gray-400 mt-4 text-right">
-          公開日：2026年5月3日　/　最終更新日：2026年5月22日
+          公開日：2026年5月3日　/　最終更新日：2026年12月8日
         </div>
 
                 <ArticleNextSteps

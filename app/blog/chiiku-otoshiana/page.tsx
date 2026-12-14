@@ -166,7 +166,7 @@ export default async function Page() {
           完璧にできなくて当然です。ただ、「こういう落とし穴がある」と知っているだけでも、
           ふと我に返れる瞬間が増えるように思います。
           やる気を引き出す関わり方について、
-          <Link href="/blog/how-4year-learn" className="text-orange-600 font-bold hover:underline">4歳の学び方・勉強のコツ</Link>
+          <Link href="/blog/how-4year-learn" className="text-orange-600 font-bold hover:underline">4歳の勉強はどこまで？教え方とやる気を引き出すコツ</Link>
           でも詳しく紹介しています。
         </p>
 
