@@ -17,9 +17,17 @@ export function totalCubes(shape: CubeShape): number {
  * 2れつ・3れつ（おく行きのある形）のつみき問題の形を列挙する。
  *
  * 空間把握の練習として、手前のタワーにかくれて見えないつみきも数える問題にする。
- * ただし、タワーの存在そのものが見えなくなって解けなくなる形は除くため、
- * 手前のタワーの高さは、真うしろ・ななめうしろのタワーより1こ高いまで、という
- * 条件を付けている（おくのタワーのてっぺんが必ず見える）。
+ * ただし、どのマスも「つみきがあるかないか」が見た目で判断できる形だけにする。
+ * 等角投影（CubeStack）では、てっぺんの面の見え方は手前のタワーとの高さの差で決まる。
+ *  - ななめ手前のタワーが自分より高いと、てっぺんは完全にかくれて見えない
+ *  - 手前左と右どなりの両方が自分より高いと、てっぺんは完全にかくれて見えない
+ *  - どちらか片方だけが高い場合は、てっぺんの半分ほどが見える（あると判断できる）
+ * そのため、次の条件を付けている。
+ *  - ななめ手前のタワーは、自分より高くしない
+ *  - 手前左と右どなりの両方を、自分より高くしない
+ *  - 手前左のタワーは、自分より1こ高いまで（従来条件）
+ * この条件で、どのマスもてっぺんの半分ほど以上が見えることが保証される
+ * （2つ先のタワーは、間のタワーへの条件の連鎖で、てっぺんを新たにかくせない）。
  *
  * 列挙した中から決定的にシャッフルして、target 件ほどに絞って返す。
  */
@@ -53,12 +61,27 @@ export function multiRowCubeShapes(
     const total = totalCubes(shape);
     if (total > maxTotal) continue;
     if (total < Math.ceil(cells * 1.4)) continue;
-    // おくのタワーのてっぺんが見える条件
+    // どのマスも「あるかないか」判断できる条件（てっぺんの半分ほど以上が見える）
     let ok = true;
-    for (let r = 0; r < rows - 1 && ok; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (shape[r + 1][c] > shape[r][c] + 1) ok = false;
-        if (c + 1 < cols && shape[r + 1][c + 1] > shape[r][c] + 1) ok = false;
+    for (let r = 0; r < rows && ok; r++) {
+      for (let c = 0; c < cols && ok; c++) {
+        const h = shape[r][c];
+        const frontLeft = r + 1 < rows ? shape[r + 1][c] : null;
+        const right = c + 1 < cols ? shape[r][c + 1] : null;
+        const frontCenter =
+          r + 1 < rows && c + 1 < cols ? shape[r + 1][c + 1] : null;
+        // 手前左は自分より1こ高いまで
+        if (frontLeft !== null && frontLeft > h + 1) ok = false;
+        // ななめ手前が自分より高いと、てっぺんが完全にかくれる
+        if (frontCenter !== null && frontCenter > h) ok = false;
+        // 手前左と右どなりの両方が自分より高いと、てっぺんが完全にかくれる
+        if (
+          frontLeft !== null &&
+          right !== null &&
+          frontLeft > h &&
+          right > h
+        )
+          ok = false;
       }
     }
     if (ok) all.push(shape);

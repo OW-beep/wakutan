@@ -9,6 +9,9 @@ export type BlogMetaEntry = {
 };
 
 export const blogMeta: BlogMetaEntry[] = [
+  { slug: "tsumiki-asobi-kukan", date: "2026-12-14", title: "積み木遊びで育つ力｜「見えない積み木」も数える空間把握の練習の進め方", category: "遊びで育つ力" },
+  { slug: "kisei-idou-guzuru", date: "2026-12-13", title: "年末年始の帰省・移動で子どもがぐずる前に｜長距離移動の準備と声かけのコツ", category: "保護者向け" },
+  { slug: "christmas-present-kikikata", date: "2026-12-12", title: "クリスマスプレゼント、何がいい？と聞く前に｜決まらない・高額をねだる子への声かけ", category: "保護者向け" },
   { slug: "okane-oshie-kata", date: "2026-12-09", title: "お金の教え方｜硬貨の理解は何歳から？見分けから「10円2枚で20円」までの進め方", category: "かず・さんすう" },
   { slug: "kurisagari-hikizan", date: "2026-12-09", title: "くりさがりのひきざんの教え方｜10のまとまりで考える手順と、嫌がる子への声かけ", category: "かず・さんすう" },
   { slug: "kodomo-challenge-baby", date: "2026-12-08", title: "0歳・1歳の知育、何から始める？月齢に合った遊びが届く仕組み", category: "保護者向け" },

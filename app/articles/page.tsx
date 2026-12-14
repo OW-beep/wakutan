@@ -297,6 +297,12 @@ const playArticles = [
     title: "買い物ごっこで育つ力",
     desc: "算数とコミュニケーションの練習に",
   },
+  {
+    href: "/blog/tsumiki-asobi-kukan",
+    emoji: "🧱",
+    title: "積み木遊びで育つ力と空間把握の練習",
+    desc: "「見えない積み木」も数える段階の進め方",
+  },
 ];
 
 const parentArticles = [
@@ -405,6 +411,18 @@ const parentArticles = [
 ];
 
 const seasonalArticles = [
+  {
+    href: "/blog/christmas-present-kikikata",
+    emoji: "🎄",
+    title: "クリスマスプレゼント、何がいい？と聞く前に",
+    desc: "決まらない・高額をねだる子への声かけ",
+  },
+  {
+    href: "/blog/kisei-idou-guzuru",
+    emoji: "🚗",
+    title: "年末年始の帰省・移動でぐずる前に",
+    desc: "長距離移動の準備と声かけのコツ",
+  },
   {
     href: "/blog/summer-study-schedule",
     emoji: "🌻",

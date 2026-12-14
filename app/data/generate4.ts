@@ -491,10 +491,12 @@ export function generate4Questions() {
   }
 
   // 中級：2れつ（手前にかくれるつみきも数える）
-  tsumikiShapes.push(...multiRowCubeShapes(2, 2, 3, 10, 40));
-  tsumikiShapes.push(...multiRowCubeShapes(2, 3, 2, 10, 24));
+  // 「あるかないか判断できる」条件で形が減るため、高さの上限を少し広げて
+  // 問題数を保っている（合計は10こまでのまま）
+  tsumikiShapes.push(...multiRowCubeShapes(2, 2, 4, 10, 40));
+  tsumikiShapes.push(...multiRowCubeShapes(2, 3, 3, 10, 24));
   // 上級：3れつ（小さめの形から）
-  tsumikiShapes.push(...multiRowCubeShapes(3, 2, 2, 10, 16));
+  tsumikiShapes.push(...multiRowCubeShapes(3, 2, 3, 10, 16));
 
   const tsumiki: Question[] = tsumikiShapes.map(shape => ({
     genre: "🧊 つみき",

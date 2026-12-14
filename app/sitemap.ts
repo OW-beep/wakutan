@@ -190,6 +190,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/suuji-gainen-itsukara",
     "/blog/kodomo-challenge-baby",
     "/blog/okane-oshie-kata",
+    "/blog/christmas-present-kikikata",
+    "/blog/kisei-idou-guzuru",
+    "/blog/tsumiki-asobi-kukan",
     "/blog/almost-can-do",
 
     "/blog/money-education-age",
