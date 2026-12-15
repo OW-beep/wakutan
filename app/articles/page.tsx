@@ -51,6 +51,12 @@ const naraiArticles = [
     title: "習い事を嫌がるときはやめていい？",
     desc: "原因の見分け方と、試行期間・やめる目安の決め方",
   },
+  {
+    href: "/blog/tomodachi-naraigoto-aseru",
+    emoji: "🌱",
+    title: "「友達が習い事を始めた」と焦ったときの考え方",
+    desc: "始める時期の判断軸と、家庭でできること",
+  },
 ];
 
 const ageArticles = [
@@ -307,6 +313,12 @@ const playArticles = [
 
 const parentArticles = [
   {
+    href: "/blog/jiyu-asobi-gakushu-balance",
+    emoji: "⚖️",
+    title: "自由な遊びと決まった学習、どうバランスを取る？",
+    desc: "どちらか一方に決めなくていい理由",
+  },
+  {
     href: "/blog/kodomo-hikaku-tebanasu",
     emoji: "🌱",
     title: "「よその子と比べてしまう」を手放す",
@@ -411,6 +423,12 @@ const parentArticles = [
 ];
 
 const seasonalArticles = [
+  {
+    href: "/blog/christmas-chiiku-present-erabikata",
+    emoji: "🎁",
+    title: "クリスマスの知育プレゼントの選び方",
+    desc: "年齢別・遊びの種類別に分けて考える",
+  },
   {
     href: "/blog/christmas-present-kikikata",
     emoji: "🎄",

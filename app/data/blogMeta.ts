@@ -9,6 +9,9 @@ export type BlogMetaEntry = {
 };
 
 export const blogMeta: BlogMetaEntry[] = [
+  { slug: "jiyu-asobi-gakushu-balance", date: "2026-12-15", title: "自由な遊びと決まった学習、どうバランスを取る？｜どちらか一方に決めなくていい理由", category: "保護者向け" },
+  { slug: "tomodachi-naraigoto-aseru", date: "2026-12-11", title: "「友達が習い事を始めた」と焦ったときの考え方｜始める時期の判断軸と、家庭でできること", category: "習い事選び" },
+  { slug: "christmas-chiiku-present-erabikata", date: "2026-12-10", title: "クリスマスの知育プレゼントの選び方｜年齢別・遊びの種類別に分けて考える", category: "保護者向け" },
   { slug: "tsumiki-asobi-kukan", date: "2026-12-14", title: "積み木遊びで育つ力｜「見えない積み木」も数える空間把握の練習の進め方", category: "遊びで育つ力" },
   { slug: "kisei-idou-guzuru", date: "2026-12-13", title: "年末年始の帰省・移動で子どもがぐずる前に｜長距離移動の準備と声かけのコツ", category: "保護者向け" },
   { slug: "christmas-present-kikikata", date: "2026-12-12", title: "クリスマスプレゼント、何がいい？と聞く前に｜決まらない・高額をねだる子への声かけ", category: "保護者向け" },
