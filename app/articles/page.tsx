@@ -424,6 +424,24 @@ const parentArticles = [
 
 const seasonalArticles = [
   {
+    href: "/blog/fuyuyasumi-sugoshikata",
+    emoji: "⛄",
+    title: "冬休みの過ごし方",
+    desc: "予定を詰める前に「空き」を先に置く",
+  },
+  {
+    href: "/blog/otoshidama-watashikata",
+    emoji: "🧧",
+    title: "お年玉の渡し方と使い方の声かけ",
+    desc: "金額より先に伝えたいこと",
+  },
+  {
+    href: "/blog/christmas-ato-omocha-katazuke",
+    emoji: "🧸",
+    title: "クリスマス後のおもちゃの片づけ・収納",
+    desc: "置き場を子どもと一緒に決める進め方",
+  },
+  {
     href: "/blog/christmas-chiiku-present-erabikata",
     emoji: "🎁",
     title: "クリスマスの知育プレゼントの選び方",

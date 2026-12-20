@@ -34,6 +34,14 @@ export const metadata: Metadata = {
     siteName: "わくたん",
     locale: "ja_JP",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "わくたん" }],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "わくたん",
+    description: "4歳〜6歳向け無料知育ドリル",
+    images: ["/og.png"],
   },
 
   robots: {

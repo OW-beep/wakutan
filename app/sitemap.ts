@@ -196,6 +196,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/christmas-chiiku-present-erabikata",
     "/blog/tomodachi-naraigoto-aseru",
     "/blog/jiyu-asobi-gakushu-balance",
+    "/blog/fuyuyasumi-sugoshikata",
+    "/blog/otoshidama-watashikata",
+    "/blog/christmas-ato-omocha-katazuke",
     "/blog/almost-can-do",
 
     "/blog/money-education-age",

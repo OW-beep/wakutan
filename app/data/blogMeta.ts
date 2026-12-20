@@ -9,6 +9,9 @@ export type BlogMetaEntry = {
 };
 
 export const blogMeta: BlogMetaEntry[] = [
+  { slug: "christmas-ato-omocha-katazuke", date: "2026-12-20", title: "クリスマス後のおもちゃの片づけ・収納｜増えたおもちゃの置き場を子どもと一緒に決める進め方", category: "保護者向け" },
+  { slug: "otoshidama-watashikata", date: "2026-12-18", title: "お年玉の渡し方と使い方の声かけ｜4〜6歳に金額より先に伝えたいこと", category: "保護者向け" },
+  { slug: "fuyuyasumi-sugoshikata", date: "2026-12-16", title: "冬休みの過ごし方｜予定を詰める前に「空き」を先に置く、4〜6歳の1日の作り方", category: "保護者向け" },
   { slug: "jiyu-asobi-gakushu-balance", date: "2026-12-15", title: "自由な遊びと決まった学習、どうバランスを取る？｜どちらか一方に決めなくていい理由", category: "保護者向け" },
   { slug: "tomodachi-naraigoto-aseru", date: "2026-12-11", title: "「友達が習い事を始めた」と焦ったときの考え方｜始める時期の判断軸と、家庭でできること", category: "習い事選び" },
   { slug: "christmas-chiiku-present-erabikata", date: "2026-12-10", title: "クリスマスの知育プレゼントの選び方｜年齢別・遊びの種類別に分けて考える", category: "保護者向け" },
